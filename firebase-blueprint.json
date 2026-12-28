@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private fitness profile and preferences for an authenticated HARRYFIT AI user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "heightCm": { "type": "number" },
+        "currentWeightKg": { "type": "number" },
+        "targetWeightKg": { "type": "number" },
+        "goal": { "type": "string", "enum": ["loss", "gain", "maintain", "fitness", "strength"] },
+        "experience": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "workoutPref": { "type": "string", "enum": ["home", "gym", "both"] },
+        "equipment": { "type": "string", "maxLength": 300 },
+        "dietMode": { "type": "string", "enum": ["veg", "nonveg", "vegan", "eggetarian"] },
+        "activity": { "type": "string", "enum": ["sedentary", "light", "moderate", "active", "athlete"] },
+        "allergies": { "type": "string", "maxLength": 300 },
+        "dailyCalorieTarget": { "type": "number" },
+        "dailyProteinTarget": { "type": "number" },
+        "waterTargetLiters": { "type": "number" },
+        "notificationsEnabled": { "type": "boolean" },
+        "onboardingComplete": { "type": "boolean" },
+        "subscriptionTier": { "type": "string", "enum": ["free", "pro"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "goal", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "UserAccountPrivate": {
+      "title": "UserAccountPrivate",
+      "description": "Isolated PII record containing user email address.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Completed workout record saved by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 40 },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "durationMin": { "type": "number" },
+        "exercisesCompleted": { "type": "number" },
+        "totalExercises": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "performedDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "level", "durationMin", "exercisesCompleted", "totalExercises", "performedDate", "createdAt"]
+    },
+    "NutritionDay": {
+      "title": "NutritionDay",
+      "description": "Daily nutrition summary totals for a specific date.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "waterLiters": { "type": "number" },
+        "totalCalories": { "type": "number" },
+        "totalProtein": { "type": "number" },
+        "totalCarbs": { "type": "number" },
+        "totalFat": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "waterLiters", "totalCalories", "totalProtein", "totalCarbs", "totalFat", "createdAt", "updatedAt"]
+    },
+    "NutritionEntry": {
+      "title": "NutritionEntry",
+      "description": "Single logged meal or food item inside a daily nutrition log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "isVeg": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "mealType", "name", "calories", "protein", "carbs", "fat", "isVeg", "createdAt"]
+    },
+    "ProgressRecord": {
+      "title": "ProgressRecord",
+      "description": "Historical weight, measurement, and progress check-in.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordedDate": { "type": "string", "maxLength": 20 },
+        "weightKg": { "type": "number" },
+        "bodyFatPct": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "armsCm": { "type": "number" },
+        "thighsCm": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "photoLabel": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recordedDate", "weightKg", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI Fitness Coach conversation thread metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Message inside an AI Coach conversation thread.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "text", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Supplement item inside user shopping cart.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "priceInr": { "type": "number" },
+        "qty": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productId", "name", "priceInr", "qty", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Recorded supplement store order.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "itemsCount": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Card", "Net Banking"] },
+        "paymentMode": { "type": "string", "enum": ["sandbox", "live"] },
+        "status": { "type": "string", "enum": ["recorded_sandbox", "paid", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "orderNumber", "itemsSummary", "itemsCount", "totalInr", "paymentMethod", "paymentMode", "status", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription tier state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "plan": { "type": "string", "enum": ["free", "pro"] },
+        "status": { "type": "string", "enum": ["active", "cancelled"] },
+        "priceInr": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "plan", "status", "priceInr", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private fitness profile owned strictly by userId."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserAccountPrivate" },
+      "description": "Isolated PII document storing user email address."
+    },
+    "/users/{userId}/workouts/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "User's completed workout history entries."
+    },
+    "/users/{userId}/nutrition/{dateKey}": {
+      "schema": { "$ref": "#/entities/NutritionDay" },
+      "description": "User's daily macro and hydration totals."
+    },
+    "/users/{userId}/nutrition/{dateKey}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/NutritionEntry" },
+      "description": "Individual food and meal entries for a specific date."
+    },
+    "/users/{userId}/progress/{recordId}": {
+      "schema": { "$ref": "#/entities/ProgressRecord" },
+      "description": "Historical weight and body measurement logs."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "AI Coach conversation thread headers."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "AI Coach chat messages inside a thread."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "User's persistent supplement shopping cart."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "User's recorded supplement orders."
+    },
+    "/users/{userId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User's subscription tier records."
+    }
+  }
+}

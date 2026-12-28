@@ -7,8 +7,8 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { ASSETS } from '../data/fitnessData';
-import { ExerciseId } from '../types';
+import { ASSETS } from '../data/catalog';
+import { ExerciseFormId } from '../types';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 
 interface ExerciseConfig {
@@ -27,7 +27,7 @@ interface ExerciseConfig {
   steps: string[];
 }
 
-const EXERCISE_CONFIGS: Record<ExerciseId, ExerciseConfig> = {
+const EXERCISE_CONFIGS: Record<ExerciseFormId, ExerciseConfig> = {
   squat: {
     label: 'Barbell Squat',
     targetTempo: '2-1-1 s',
@@ -94,7 +94,7 @@ const EXERCISE_CONFIGS: Record<ExerciseId, ExerciseConfig> = {
 };
 
 export function AITrainerPage() {
-  const [exercise, setExercise] = useState<ExerciseId>('squat');
+  const [exercise, setExercise] = useState<ExerciseFormId>('squat');
   const [formState, setFormState] = useState<'error' | 'good'>('error');
   const [voiceOn, setVoiceOn] = useState(true);
   const [cameraActive, setCameraActive] = useState(false);
@@ -175,7 +175,7 @@ export function AITrainerPage() {
     }
   }
 
-  function handleSelectExercise(next: ExerciseId) {
+  function handleSelectExercise(next: ExerciseFormId) {
     setExercise(next);
     setFormState('error');
     setReps([true, true, true, true, true, true, false]);
@@ -213,7 +213,7 @@ export function AITrainerPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {(['squat', 'pushup', 'deadlift'] as ExerciseId[]).map((id) => {
+          {(['squat', 'pushup', 'deadlift'] as ExerciseFormId[]).map((id) => {
             const active = exercise === id;
             return (
               <button
