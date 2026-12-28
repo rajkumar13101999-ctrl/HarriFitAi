@@ -15,6 +15,18 @@ export const ASSETS = {
   supplementCreatine: '/src/assets/images/supplement_creatine_1798461453131.jpg',
   programStrength: '/src/assets/images/program_strength_1798461455111.jpg',
   aiTrainerSquat: '/src/assets/images/ai_trainer_squat_1798461454851.jpg',
+  formChestPress: '/src/assets/images/form_chest_press_1798468924012.jpg',
+  formBackRow: '/src/assets/images/form_back_row_1798468924184.jpg',
+  formShoulderPress: '/src/assets/images/form_shoulder_press_1798468924905.jpg',
+  formBicepCurl: '/src/assets/images/form_bicep_curl_1798468926089.jpg',
+  formTricepPushdown: '/src/assets/images/form_tricep_pushdown_1798468926028.jpg',
+  formHipHinge: '/src/assets/images/form_hip_hinge_1798468926186.jpg',
+  formPushups: '/src/assets/images/form_pushups_1798469228919.jpg',
+  formLunges: '/src/assets/images/form_lunges_1798469229450.jpg',
+  formPlank: '/src/assets/images/form_plank_1798469229039.jpg',
+  formPullups: '/src/assets/images/form_pullups_1798469228808.jpg',
+  formJumpingJacks: '/src/assets/images/form_jumping_jacks_1798469231909.jpg',
+  formCrunches: '/src/assets/images/form_crunches_1798469230780.jpg',
 };
 
 export const GOAL_LABELS: Record<GoalId, string> = {
@@ -200,6 +212,14 @@ export const WORKOUT_LIBRARY: WorkoutExerciseTemplate[] = [
   { id: 'lg-3', name: 'Barbell Back Squat', category: 'Legs', level: 'intermediate', sets: '4', reps: '8', restSec: 120, durationMin: 15, equipment: 'Barbell & Rack', description: 'Foundational lower-body lift; brace hard, descend to parallel, keep knees aligned.' },
   { id: 'lg-4', name: 'Romanian Deadlift (RDL)', category: 'Legs', level: 'intermediate', sets: '3', reps: '10', restSec: 90, durationMin: 12, equipment: 'Barbell / Dumbbells', description: 'Pure hip hinge targeting hamstrings and glutes with bar gliding close to thighs.' },
   { id: 'lg-5', name: 'Bulgarian Split Squats', category: 'Legs', level: 'advanced', sets: '4', reps: '8 each leg', restSec: 90, durationMin: 14, equipment: 'Dumbbells & Bench', description: 'Demanding unilateral leg exercise for quad symmetry, stability, and glute power.' },
+  { id: 'lg-6', name: 'Lunges (Forward / Reverse)', category: 'Legs', level: 'beginner', sets: '3', reps: '10 each leg', restSec: 60, durationMin: 9, equipment: 'Bodyweight / Dumbbells', description: 'Step cleanly into a 90° lunge with an upright torso and front knee tracked over mid-foot.' },
+
+  // Core
+  { id: 'cr-1', name: 'Forearm Plank', category: 'Core', level: 'beginner', sets: '3', reps: '45–60 s hold', restSec: 45, durationMin: 6, equipment: 'Bodyweight / Mat', description: 'Hold a straight neutral line from head to heels with elbows stacked beneath shoulders.' },
+  { id: 'cr-2', name: 'Bodyweight Crunches', category: 'Core', level: 'beginner', sets: '3', reps: '15–20', restSec: 45, durationMin: 7, equipment: 'Bodyweight / Mat', description: 'Lift shoulder blades off the mat using abdominal tension while keeping neck relaxed.' },
+
+  // Cardio
+  { id: 'cd-1', name: 'Jumping Jacks', category: 'Cardio', level: 'beginner', sets: '3', reps: '30–45 s', restSec: 30, durationMin: 6, equipment: 'Bodyweight', description: 'Jump feet wide while sweeping arms overhead, landing softly on the balls of your feet.' },
 ];
 
 export const WEEKLY_SCHEDULE_TEMPLATE = [

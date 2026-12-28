@@ -41,6 +41,8 @@ const CATEGORIES: ('All' | MuscleCategory)[] = [
   'Biceps',
   'Triceps',
   'Legs',
+  'Core',
+  'Cardio',
 ];
 
 export function WorkoutsPage() {

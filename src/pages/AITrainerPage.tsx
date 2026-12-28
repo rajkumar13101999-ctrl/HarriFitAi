@@ -13,7 +13,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { ASSETS, WORKOUT_LIBRARY } from '../data/catalog';
+import { WORKOUT_LIBRARY } from '../data/catalog';
 import {
   buildCoachingProfile,
   FormCoachingProfile,
@@ -31,6 +31,8 @@ const CATEGORIES: ('All' | MuscleCategory)[] = [
   'Biceps',
   'Triceps',
   'Legs',
+  'Core',
+  'Cardio',
 ];
 
 interface SelectableExercise {
@@ -95,6 +97,37 @@ export function AITrainerPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const cadenceStepRef = useRef(0);
+
+  // Sync active exercise whenever URL query param changes
+  useEffect(() => {
+    if (!queryExercise || !queryExercise.trim()) return;
+    const trimmed = queryExercise.trim();
+    const match = WORKOUT_LIBRARY.find(
+      (w) => w.name.toLowerCase() === trimmed.toLowerCase()
+    );
+    if (match) {
+      setActiveExercise({
+        key: match.id,
+        name: match.name,
+        category: match.category,
+        equipment: match.equipment,
+        setsReps: `${match.sets} sets × ${match.reps} reps`,
+        source: 'library',
+      });
+    } else {
+      setActiveExercise({
+        key: `custom-${trimmed}`,
+        name: trimmed,
+        category: inferCategoryFromName(trimmed),
+        equipment: 'Custom Equipment',
+        setsReps: '3–4 sets × 10–12 reps',
+        source: 'custom',
+      });
+    }
+    setCadenceActive(false);
+    setFormState('good');
+    setReps([]);
+  }, [queryExercise]);
 
   // Load any exercises from the user's saved AI Weekly Workout Plan
   useEffect(() => {
@@ -410,130 +443,133 @@ export function AITrainerPage() {
               className={`w-full h-full object-cover ${cameraActive ? 'block' : 'hidden'}`}
             />
 
-            {/* When camera is off: Squat demo overlay ONLY for squat exercises; tailored Blueprint for all other workouts */}
-            {!cameraActive && coaching.useSquatDemoOverlay && (
+            {/* When camera is off: display the exercise's dedicated studio demonstration image */}
+            {!cameraActive && (
               <>
                 <ImageWithFallback
-                  src={ASSETS.aiTrainerSquat}
-                  alt={`${coaching.exerciseName} form guide`}
+                  key={coaching.previewImage}
+                  src={coaching.previewImage}
+                  alt={`${coaching.exerciseName} proper form demonstration`}
                   fallbackLabel={coaching.exerciseName}
-                  className="w-full h-full object-cover opacity-90"
+                  className="w-full h-full object-cover object-center opacity-95 transition-opacity duration-200"
                 />
-                <svg
-                  viewBox="0 0 800 450"
-                  preserveAspectRatio="xMidYMid slice"
-                  className="absolute inset-0 w-full h-full pointer-events-none"
-                  aria-hidden="true"
-                >
-                  <line
-                    x1="400"
-                    y1="142"
-                    x2="480"
-                    y2="260"
-                    stroke={isGood ? '#B9F36A' : '#B26A00'}
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="480"
-                    y1="260"
-                    x2="362"
-                    y2="238"
-                    stroke="#B9F36A"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="362"
-                    y1="238"
-                    x2="408"
-                    y2="376"
-                    stroke="#B9F36A"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="400" cy="142" r="8" fill="#FFFFFF" stroke="#101C2D" strokeWidth="3" />
-                  <circle cx="480" cy="260" r="9" fill={isGood ? '#B9F36A' : '#B26A00'} stroke="#FFFFFF" strokeWidth="3" />
-                  <circle cx="362" cy="238" r="8" fill="#B9F36A" stroke="#101C2D" strokeWidth="3" />
-                  <circle cx="408" cy="376" r="7" fill="#B9F36A" stroke="#101C2D" strokeWidth="3" />
-                </svg>
+                {coaching.isSplitDemo && (
+                  <div
+                    className="absolute inset-x-0 top-14 sm:top-12 grid grid-cols-2 pointer-events-none px-3"
+                    aria-hidden="true"
+                  >
+                    <div className="flex justify-center">
+                      <span className="px-2.5 py-0.5 rounded bg-navy-brand/80 border border-white/15 text-[11px] font-label font-semibold text-white tracking-wide backdrop-blur-sm">
+                        {coaching.startLabel || 'Start Position'}
+                      </span>
+                    </div>
+                    <div className="flex justify-center">
+                      <span className="px-2.5 py-0.5 rounded bg-navy-brand/80 border border-lime-brand/40 text-[11px] font-label font-semibold text-lime-brand tracking-wide backdrop-blur-sm">
+                        {coaching.endLabel || 'End Position'}
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {coaching.useSquatDemoOverlay ? (
+                  <svg
+                    viewBox="0 0 800 450"
+                    preserveAspectRatio="xMidYMid slice"
+                    className="absolute inset-0 w-full h-full pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <line
+                      x1="400"
+                      y1="142"
+                      x2="480"
+                      y2="260"
+                      stroke={isGood ? '#B9F36A' : '#B26A00'}
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="480"
+                      y1="260"
+                      x2="362"
+                      y2="238"
+                      stroke="#B9F36A"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="362"
+                      y1="238"
+                      x2="408"
+                      y2="376"
+                      stroke="#B9F36A"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="400" cy="142" r="8" fill="#FFFFFF" stroke="#101C2D" strokeWidth="3" />
+                    <circle cx="480" cy="260" r="9" fill={isGood ? '#B9F36A' : '#B26A00'} stroke="#FFFFFF" strokeWidth="3" />
+                    <circle cx="362" cy="238" r="8" fill="#B9F36A" stroke="#101C2D" strokeWidth="3" />
+                    <circle cx="408" cy="376" r="7" fill="#B9F36A" stroke="#101C2D" strokeWidth="3" />
+                  </svg>
+                ) : (
+                  <>
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-navy-brand/90 via-navy-brand/25 to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-3">
+                      <div className="space-y-0.5 min-w-0">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-label font-bold uppercase tracking-wider text-lime-brand">
+                          <Dumbbell className="w-3.5 h-3.5 shrink-0" />
+                          {coaching.category} &middot; {coaching.movementPattern}
+                        </span>
+                        <p className="text-xs sm:text-sm text-white/95 font-medium">
+                          {coaching.equipment} &middot; {coaching.setsReps}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void handleToggleCamera()}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-lime-brand text-on-lime-brand font-label text-xs font-bold hover:opacity-90 cursor-pointer whitespace-nowrap"
+                        >
+                          <Video className="w-3.5 h-3.5" />
+                          Turn On Camera
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleSpeakAllCues}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-dark-outline-variant bg-navy-brand/85 backdrop-blur-sm text-white font-label text-xs font-semibold hover:bg-dark-surface-container-high cursor-pointer whitespace-nowrap"
+                        >
+                          <Volume2 className="w-3.5 h-3.5 text-lime-brand" />
+                          Hear Voice Cues
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
               </>
             )}
 
-            {!cameraActive && !coaching.useSquatDemoOverlay && (
-              <div className="w-full h-full p-6 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-navy-brand via-dark-surface-container-low to-dark-surface-container-lowest">
-                <div className="space-y-2 max-w-xl">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-label font-bold uppercase tracking-wider text-lime-brand">
-                    <Dumbbell className="w-4 h-4" />
-                    {coaching.category} &middot; {coaching.movementPattern}
-                  </span>
-                  <h2 className="font-headline font-bold text-3xl sm:text-4xl text-white">
-                    {coaching.exerciseName}
-                  </h2>
-                  <p className="text-sm text-dark-primary">
-                    Equipment: <strong className="text-white">{coaching.equipment}</strong> &middot;{' '}
-                    Recommended: <strong className="text-white">{coaching.setsReps}</strong>
-                  </p>
-                </div>
-
-                <div className="grid sm:grid-cols-3 gap-3 my-4">
-                  {coaching.steps.map((step, i) => (
-                    <div
-                      key={i}
-                      className="p-3.5 rounded-xl bg-dark-surface-container/80 border border-dark-outline-variant text-xs leading-relaxed text-dark-primary"
-                    >
-                      <span className="inline-block font-mono font-bold text-lime-brand mb-1">
-                        Checkpoint 0{i + 1}
-                      </span>
-                      <p>{step}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => void handleToggleCamera()}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-lime-brand text-on-lime-brand font-label text-sm font-bold hover:opacity-90 cursor-pointer"
-                  >
-                    <Video className="w-4 h-4" />
-                    Turn On Camera to Train
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSpeakAllCues}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-dark-outline-variant bg-dark-surface-container text-white font-label text-xs font-semibold hover:bg-dark-surface-container-high cursor-pointer"
-                  >
-                    <Volume2 className="w-4 h-4 text-lime-brand" />
-                    Hear Voice Cues
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Top HUD Overlay (shown on live camera OR squat preview) */}
-            {(cameraActive || coaching.useSquatDemoOverlay) && (
-              <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-lime-brand text-on-lime-brand font-label text-xs font-bold tabular-nums">
-                    {coaching.exerciseName} &middot; {reps.length} reps
-                  </span>
-                  {cadencePhase && (
-                    <span className="px-3 py-1 rounded-full bg-navy-brand/90 text-lime-brand border border-lime-brand/40 font-mono text-xs">
-                      {cadencePhase}
-                    </span>
-                  )}
-                </div>
-                <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label text-xs font-semibold ${
-                    isGood ? 'bg-success text-white' : 'bg-warning text-on-warning'
-                  }`}
-                >
-                  {isGood ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertTriangle className="w-3.5 h-3.5" />}
-                  {isGood ? coaching.goodTitle : coaching.warnTitle}
+            {/* Top HUD Overlay (shown on live camera and all workout previews) */}
+            <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-lime-brand text-on-lime-brand font-label text-xs font-bold tabular-nums">
+                  {coaching.exerciseName} &middot; {reps.length} reps
                 </span>
+                {cadencePhase && (
+                  <span className="px-3 py-1 rounded-full bg-navy-brand/90 text-lime-brand border border-lime-brand/40 font-mono text-xs">
+                    {cadencePhase}
+                  </span>
+                )}
               </div>
-            )}
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label text-xs font-semibold ${
+                  isGood ? 'bg-success text-white' : 'bg-warning text-on-warning'
+                }`}
+              >
+                {isGood ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertTriangle className="w-3.5 h-3.5" />}
+                {isGood ? coaching.goodTitle : coaching.warnTitle}
+              </span>
+            </div>
           </div>
 
           {/* Bottom Telemetry & Voice Controls */}

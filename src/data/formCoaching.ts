@@ -1,4 +1,5 @@
 import { MuscleCategory } from '../types';
+import { ASSETS } from './catalog';
 
 export interface FormCoachingProfile {
   exerciseName: string;
@@ -20,6 +21,10 @@ export interface FormCoachingProfile {
   steps: string[];
   cadenceCues: [string, string, string];
   useSquatDemoOverlay: boolean;
+  previewImage: string;
+  isSplitDemo?: boolean;
+  startLabel?: string;
+  endLabel?: string;
 }
 
 const SPECIFIC_COACHING: Record<string, Partial<FormCoachingProfile>> = {
@@ -105,6 +110,10 @@ const SPECIFIC_COACHING: Record<string, Partial<FormCoachingProfile>> = {
       'Lower chest close to the floor before pressing smoothly up.',
     ],
     cadenceCues: ['Lower chest: 2, 1', 'Hover bottom', 'Press straight up'],
+    previewImage: ASSETS.formPushups,
+    isSplitDemo: true,
+    startLabel: 'Start: High Plank',
+    endLabel: 'End: Bottom Hover',
   },
   'Barbell Bench Press': {
     movementPattern: 'Horizontal Barbell Push',
@@ -145,6 +154,7 @@ const SPECIFIC_COACHING: Record<string, Partial<FormCoachingProfile>> = {
       'Stop once hips stop moving back, then squeeze glutes to stand tall.',
     ],
     cadenceCues: ['Hinge hips back', 'Feel stretch', 'Drive hips forward'],
+    previewImage: ASSETS.formHipHinge,
   },
   'Barbell Bent-Over Row': {
     movementPattern: 'Horizontal Pull',
@@ -185,6 +195,152 @@ const SPECIFIC_COACHING: Record<string, Partial<FormCoachingProfile>> = {
       'Resist the bar upward for a full 2-second stretch.',
     ],
     cadenceCues: ['Drive elbows down', 'Hold chest', 'Slow stretch up'],
+    previewImage: ASSETS.formPullups,
+    isSplitDemo: true,
+    startLabel: 'Start: Full Reach',
+    endLabel: 'End: Pulled Down',
+  },
+  'Weighted Pull-Ups': {
+    movementPattern: 'Vertical Bodyweight Pull',
+    targetTempo: '2-1-2 s',
+    primaryMetricLabel: 'Top Height',
+    primaryWarn: 'Half rep',
+    primaryGood: 'Chin over bar',
+    secondaryMetricLabel: 'Hip Swing',
+    secondaryWarn: 'Kipping',
+    secondaryGood: 'Strict dead-hang',
+    warnTitle: 'Stop Kipping Reps',
+    warnIssue: 'Swinging legs for momentum reduces lat strength gains and stresses shoulder joints.',
+    goodTitle: 'Strict Full Pull-Up',
+    goodSummary: 'Full dead-hang stretch at bottom, chest tall, and chin clearing the bar at top.',
+    steps: [
+      'Start from a straight-arm dead hang with shoulders packed gently down.',
+      'Drive elbows down beside your ribs and lift your chest toward the bar.',
+      'Lower smoothly all the way down without dropping into your shoulders.',
+    ],
+    cadenceCues: ['Pull chin over bar', 'Pause at top', 'Lower to hang'],
+    previewImage: ASSETS.formPullups,
+    isSplitDemo: true,
+    startLabel: 'Start: Dead Hang',
+    endLabel: 'End: Chin Over Bar',
+  },
+  'Lunges (Forward / Reverse)': {
+    movementPattern: 'Unilateral Leg Split',
+    targetTempo: '2-1-1 s',
+    primaryMetricLabel: 'Front Knee',
+    primaryWarn: 'Caving inward',
+    primaryGood: '90° Over Mid-Foot',
+    secondaryMetricLabel: 'Torso',
+    secondaryWarn: 'Leaning forward',
+    secondaryGood: 'Tall & Upright',
+    warnTitle: 'Keep Front Knee Aligned',
+    warnIssue: 'Front knee is drifting inward or torso is collapsing forward onto the lead thigh.',
+    goodTitle: 'Balanced 90° Lunge',
+    goodSummary: 'Upright torso, hips level, front knee stacked cleanly, and back knee hovering off floor.',
+    steps: [
+      'Step smoothly into a stance where both knees bend cleanly near 90°.',
+      'Keep chest proud and ribs stacked directly over your hips.',
+      'Drive firmly through the full front foot to return to standing.',
+    ],
+    cadenceCues: ['Step and lower', 'Hover back knee', 'Drive back tall'],
+    previewImage: ASSETS.formLunges,
+    isSplitDemo: true,
+    startLabel: 'Start: Standing Tall',
+    endLabel: 'End: 90° Lunge',
+  },
+  'Bulgarian Split Squats': {
+    movementPattern: 'Rear-Foot Elevated Lunge',
+    targetTempo: '3-1-1 s',
+    primaryMetricLabel: 'Front Knee',
+    primaryWarn: 'Valgus cave',
+    primaryGood: 'Stacked straight',
+    secondaryMetricLabel: 'Hip Balance',
+    secondaryWarn: 'Twisting',
+    secondaryGood: 'Square forward',
+    warnTitle: 'Square Your Hips',
+    warnIssue: 'Hips are rotating open instead of descending smoothly toward the floor.',
+    goodTitle: 'Stable Split Squat',
+    goodSummary: 'Front foot planted firm, controlled descent, and hips level throughout.',
+    steps: [
+      'Keep 80–90% of load on your front flat foot and brace your core.',
+      'Lower hips straight down and slightly back until back knee nears floor.',
+      'Press smoothly up through mid-foot without locking knee aggressively.',
+    ],
+    cadenceCues: ['Lower straight down', 'Brief pause', 'Drive front leg'],
+    previewImage: ASSETS.formLunges,
+    isSplitDemo: true,
+    startLabel: 'Start: Set Stance',
+    endLabel: 'End: Deep Split',
+  },
+  'Forearm Plank': {
+    movementPattern: 'Isometric Core Brace',
+    targetTempo: 'Steady Hold',
+    primaryMetricLabel: 'Hip Line',
+    primaryWarn: 'Sagging / Piking',
+    primaryGood: 'Straight Neutral',
+    secondaryMetricLabel: 'Shoulders',
+    secondaryWarn: 'Behind elbows',
+    secondaryGood: 'Stacked 90°',
+    warnTitle: 'Level Your Hips',
+    warnIssue: 'Hips are sagging toward the mat or lifting too high, taking tension off your abs.',
+    goodTitle: 'Locked Plank Line',
+    goodSummary: 'Elbows under shoulders, glutes squeezed, breathing steady with rigid torso.',
+    steps: [
+      'Stack elbows directly beneath shoulders with forearms flat and parallel.',
+      'Tuck tailbone lightly, squeeze glutes and quads to flatten lower back.',
+      'Keep gaze slightly ahead of hands and breathe evenly through the nose.',
+    ],
+    cadenceCues: ['Brace abs tight', 'Hold level hips', 'Steady slow breath'],
+    previewImage: ASSETS.formPlank,
+    isSplitDemo: false,
+  },
+  'Bodyweight Crunches': {
+    movementPattern: 'Spinal Flexion (Core)',
+    targetTempo: '2-1-2 s',
+    primaryMetricLabel: 'Neck Strain',
+    primaryWarn: 'Pulling head',
+    primaryGood: 'Chin relaxed',
+    secondaryMetricLabel: 'Range',
+    secondaryWarn: 'Momentum swing',
+    secondaryGood: 'Controlled curl',
+    warnTitle: 'Relax Your Neck',
+    warnIssue: 'Hands are yanking your head forward instead of curling ribs toward your pelvis.',
+    goodTitle: 'Crisp Ab Contraction',
+    goodSummary: 'Lower back glued gently to mat, shoulder blades lifting cleanly off the floor.',
+    steps: [
+      'Rest fingertips lightly behind ears without interlocking or pulling.',
+      'Exhale as you curl shoulder blades upward by shortening abs.',
+      'Lower back smoothly under control before initiating the next rep.',
+    ],
+    cadenceCues: ['Exhale, curl up', 'Squeeze abs peak', 'Lower slow: 2, 1'],
+    previewImage: ASSETS.formCrunches,
+    isSplitDemo: true,
+    startLabel: 'Start: Flat on Mat',
+    endLabel: 'End: Blades Lifted',
+  },
+  'Jumping Jacks': {
+    movementPattern: 'Full-Body Cardio',
+    targetTempo: 'Rhythmic Pace',
+    primaryMetricLabel: 'Landing',
+    primaryWarn: 'Flat / Heavy',
+    primaryGood: 'Soft mid-foot',
+    secondaryMetricLabel: 'Arm Path',
+    secondaryWarn: 'Partial swing',
+    secondaryGood: 'Full overhead arc',
+    warnTitle: 'Land Softly',
+    warnIssue: 'Heavy heel landings add avoidable impact to ankles, knees, and shins.',
+    goodTitle: 'Rhythmic Full Jacks',
+    goodSummary: 'Crisp wide jump out, full overhead sweep, and light quiet foot strikes.',
+    steps: [
+      'Start standing tall with feet together and arms resting at your sides.',
+      'Hop feet wider than shoulders while sweeping straight arms overhead.',
+      'Land softly on balls of feet and return smoothly to start.',
+    ],
+    cadenceCues: ['Jump open wide', 'Arms overhead', 'Return soft & quick'],
+    previewImage: ASSETS.formJumpingJacks,
+    isSplitDemo: true,
+    startLabel: 'Start: Closed Stance',
+    endLabel: 'End: Open Overhead',
   },
   'Standing Barbell Military Press': {
     movementPattern: 'Vertical Push',
@@ -268,7 +424,124 @@ const SPECIFIC_COACHING: Record<string, Partial<FormCoachingProfile>> = {
   },
 };
 
-function getCategoryDefaults(category: MuscleCategory | 'Custom'): Omit<FormCoachingProfile, 'exerciseName' | 'category' | 'equipment' | 'setsReps' | 'useSquatDemoOverlay'> {
+interface ResolvedImageInfo {
+  previewImage: string;
+  isSplitDemo: boolean;
+  startLabel?: string;
+  endLabel?: string;
+}
+
+/**
+ * Resolves a dedicated demonstration image for every exercise.
+ * IMPORTANT: The Squat image is ONLY returned for genuine squat exercises
+ * and is never used as a fallback for any other workout.
+ */
+function resolveExerciseImage(
+  name: string,
+  category: MuscleCategory | 'Custom'
+): ResolvedImageInfo {
+  const lower = name.toLowerCase();
+
+  // Exercise-specific matches first (highest precision)
+  if (/push-?up|pushup/.test(lower)) {
+    return {
+      previewImage: ASSETS.formPushups,
+      isSplitDemo: true,
+      startLabel: 'Start: High Plank',
+      endLabel: 'End: Bottom Hover',
+    };
+  }
+  if (/lunge|split squat/.test(lower)) {
+    return {
+      previewImage: ASSETS.formLunges,
+      isSplitDemo: true,
+      startLabel: 'Start: Standing Tall',
+      endLabel: 'End: 90° Lunge',
+    };
+  }
+  if (/deadlift|rdl|hinge|hip thrust|good morning/.test(lower)) {
+    return { previewImage: ASSETS.formHipHinge, isSplitDemo: false };
+  }
+  if (/pull-?up|pullup|chin-?up|lat pulldown/.test(lower)) {
+    return {
+      previewImage: ASSETS.formPullups,
+      isSplitDemo: true,
+      startLabel: 'Start: Dead Hang',
+      endLabel: 'End: Chin Over Bar',
+    };
+  }
+  if (/plank|hollow hold/.test(lower)) {
+    return { previewImage: ASSETS.formPlank, isSplitDemo: false };
+  }
+  if (/crunch|sit-?up|ab roll|bicycle|russian twist/.test(lower)) {
+    return {
+      previewImage: ASSETS.formCrunches,
+      isSplitDemo: true,
+      startLabel: 'Start: Flat on Mat',
+      endLabel: 'End: Blades Lifted',
+    };
+  }
+  if (/jumping jack|burpee|high knee|star jump|mountain climber/.test(lower)) {
+    return {
+      previewImage: ASSETS.formJumpingJacks,
+      isSplitDemo: true,
+      startLabel: 'Start: Closed Stance',
+      endLabel: 'End: Open Overhead',
+    };
+  }
+  if (/squat/.test(lower)) {
+    return { previewImage: ASSETS.aiTrainerSquat, isSplitDemo: false };
+  }
+  if (/bench|floor press|chest|fly|pec|dip/.test(lower)) {
+    return { previewImage: ASSETS.formChestPress, isSplitDemo: false };
+  }
+  if (/row/.test(lower)) {
+    return { previewImage: ASSETS.formBackRow, isSplitDemo: false };
+  }
+  if (/shoulder|overhead|military|arnold|lateral raise|face pull|delt/.test(lower)) {
+    return { previewImage: ASSETS.formShoulderPress, isSplitDemo: false };
+  }
+  if (/bicep|curl|hammer|preacher/.test(lower)) {
+    return { previewImage: ASSETS.formBicepCurl, isSplitDemo: false };
+  }
+  if (/tricep|pushdown|skull|extension/.test(lower)) {
+    return { previewImage: ASSETS.formTricepPushdown, isSplitDemo: false };
+  }
+
+  // Category fallbacks (NEVER returns the Squat image!)
+  switch (category) {
+    case 'Chest':
+      return { previewImage: ASSETS.formChestPress, isSplitDemo: false };
+    case 'Back':
+      return { previewImage: ASSETS.formBackRow, isSplitDemo: false };
+    case 'Shoulders':
+      return { previewImage: ASSETS.formShoulderPress, isSplitDemo: false };
+    case 'Biceps':
+      return { previewImage: ASSETS.formBicepCurl, isSplitDemo: false };
+    case 'Triceps':
+      return { previewImage: ASSETS.formTricepPushdown, isSplitDemo: false };
+    case 'Core':
+      return { previewImage: ASSETS.formPlank, isSplitDemo: false };
+    case 'Cardio':
+      return {
+        previewImage: ASSETS.formJumpingJacks,
+        isSplitDemo: true,
+        startLabel: 'Start: Closed Stance',
+        endLabel: 'End: Open Overhead',
+      };
+    case 'Legs':
+      return {
+        previewImage: ASSETS.formLunges,
+        isSplitDemo: true,
+        startLabel: 'Start: Standing Tall',
+        endLabel: 'End: 90° Lunge',
+      };
+    default:
+      return { previewImage: ASSETS.heroAthleteCable, isSplitDemo: false };
+  }
+}
+
+function getCategoryDefaults(category: MuscleCategory | 'Custom'): Omit<FormCoachingProfile, 'exerciseName' | 'category' | 'equipment' | 'setsReps' | 'useSquatDemoOverlay' | 'previewImage' | 'isSplitDemo' | 'startLabel' | 'endLabel'> {
   switch (category) {
     case 'Chest':
       return {
@@ -396,6 +669,48 @@ function getCategoryDefaults(category: MuscleCategory | 'Custom'): Omit<FormCoac
         ],
         cadenceCues: ['Control down: 3, 2, 1', 'Hold strong', 'Drive up'],
       };
+    case 'Core':
+      return {
+        movementPattern: 'Core Stability',
+        targetTempo: 'Controlled Hold',
+        primaryMetricLabel: 'Spine Brace',
+        primaryWarn: 'Arching back',
+        primaryGood: 'Neutral brace',
+        secondaryMetricLabel: 'Breathing',
+        secondaryWarn: 'Breath held',
+        secondaryGood: 'Steady rhythm',
+        warnTitle: 'Brace Your Core',
+        warnIssue: 'Lower back is losing neutral alignment during the core movement.',
+        goodTitle: 'Tight Core Control',
+        goodSummary: 'Ribs tucked, pelvis stable, and smooth breathing with zero neck strain.',
+        steps: [
+          'Gently tuck pelvis and press lower back toward neutral alignment.',
+          'Exhale smoothly during the effort phase rather than holding breath.',
+          'Keep movements deliberate without swinging legs or pulling neck.',
+        ],
+        cadenceCues: ['Brace core tight', 'Pause contraction', 'Controlled reset'],
+      };
+    case 'Cardio':
+      return {
+        movementPattern: 'Conditioning',
+        targetTempo: 'Rhythmic Pace',
+        primaryMetricLabel: 'Foot Strike',
+        primaryWarn: 'Heavy impact',
+        primaryGood: 'Light & soft',
+        secondaryMetricLabel: 'Posture',
+        secondaryWarn: 'Slouching',
+        secondaryGood: 'Tall & braced',
+        warnTitle: 'Stay Light on Feet',
+        warnIssue: 'Flat heavy landings and slouched shoulders slow rhythm and increase fatigue.',
+        goodTitle: 'Smooth Cardio Rhythm',
+        goodSummary: 'Soft mid-foot landings, relaxed shoulders, and steady breathing pace.',
+        steps: [
+          'Keep chest lifted and core lightly braced through every rep.',
+          'Land softly on the balls of your feet to absorb impact.',
+          'Maintain a sustainable pace with steady inhales and exhales.',
+        ],
+        cadenceCues: ['Light quick rep', 'Breathe steady', 'Stay tall'],
+      };
     default:
       return {
         movementPattern: 'Custom Movement',
@@ -428,6 +743,7 @@ export function buildCoachingProfile(
 ): FormCoachingProfile {
   const defaults = getCategoryDefaults(category);
   const specific = SPECIFIC_COACHING[name];
+  const resolvedImg = resolveExerciseImage(name, category);
   return {
     exerciseName: name,
     category,
@@ -448,11 +764,17 @@ export function buildCoachingProfile(
     steps: specific?.steps || defaults.steps,
     cadenceCues: specific?.cadenceCues || defaults.cadenceCues,
     useSquatDemoOverlay: Boolean(specific?.useSquatDemoOverlay),
+    previewImage: specific?.previewImage || resolvedImg.previewImage,
+    isSplitDemo: specific?.isSplitDemo ?? resolvedImg.isSplitDemo,
+    startLabel: specific?.startLabel || resolvedImg.startLabel,
+    endLabel: specific?.endLabel || resolvedImg.endLabel,
   };
 }
 
 export function inferCategoryFromName(name: string): MuscleCategory | 'Custom' {
   const lower = name.toLowerCase();
+  if (/plank|crunch|sit-?up|hollow|ab |core|russian twist/.test(lower)) return 'Core';
+  if (/jumping jack|burpee|high knee|star jump|mountain climber|cardio/.test(lower)) return 'Cardio';
   if (/squat|lunge|leg|calf|rdl|deadlift|glute|hip thrust|hamstring|quad/.test(lower)) return 'Legs';
   if (/bench|push-?up|pushup|chest|fly|pec|dip/.test(lower)) return 'Chest';
   if (/row|pull-?up|pullup|lat|back|chin-?up|face pull/.test(lower)) return 'Back';

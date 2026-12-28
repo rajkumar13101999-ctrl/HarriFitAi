@@ -5,7 +5,7 @@ export type Gender = 'male' | 'female' | 'other';
 export type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
 export type WorkoutPref = 'home' | 'gym' | 'both';
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
-export type MuscleCategory = 'Chest' | 'Back' | 'Shoulders' | 'Biceps' | 'Triceps' | 'Legs';
+export type MuscleCategory = 'Chest' | 'Back' | 'Shoulders' | 'Biceps' | 'Triceps' | 'Legs' | 'Core' | 'Cardio';
 export type ExerciseFormId = 'squat' | 'pushup' | 'deadlift';
 
 export interface UserProfile {
