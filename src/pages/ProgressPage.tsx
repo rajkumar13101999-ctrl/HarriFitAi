@@ -247,7 +247,7 @@ export function ProgressPage() {
                   <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                   <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Line type="monotone" dataKey="Weight" stroke="#101C2D" strokeWidth={3} dot={{ r: 4, fill: '#B9F36A', stroke: '#101C2D' }} />
+                  <Line type="monotone" dataKey="Weight" stroke="#1DA1F2" strokeWidth={3} dot={{ r: 4, fill: '#FF7A00', stroke: '#0B0F14' }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -270,7 +270,7 @@ export function ProgressPage() {
                   <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="Sessions" fill="#B9F36A" stroke="#101C2D" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Sessions" fill="#FF7A00" stroke="#0B0F14" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -428,7 +428,7 @@ export function DashboardPage() {
                   <XAxis dataKey="day" tick={{ fontSize: 12 }} />
                   <YAxis tick={{ fontSize: 12 }} />
                   <Tooltip />
-                  <Bar dataKey="Calories" fill="#101C2D" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Calories" fill="#1DA1F2" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -460,9 +460,9 @@ export function DashboardPage() {
                   <Line
                     type="monotone"
                     dataKey="Weight"
-                    stroke="#426900"
+                    stroke="#FF7A00"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: '#B9F36A', stroke: '#101C2D' }}
+                    dot={{ r: 4, fill: '#FF7A00', stroke: '#0B0F14' }}
                   />
                 </LineChart>
               </ResponsiveContainer>

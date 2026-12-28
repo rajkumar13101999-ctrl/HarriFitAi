@@ -27,6 +27,11 @@ export const ASSETS = {
   formPullups: '/src/assets/images/form_pullups_1798469228808.jpg',
   formJumpingJacks: '/src/assets/images/form_jumping_jacks_1798469231909.jpg',
   formCrunches: '/src/assets/images/form_crunches_1798469230780.jpg',
+  formBicycleCrunches: '/src/assets/images/form_bicycle_crunches_1798469855937.jpg',
+  formBackExtension: '/src/assets/images/form_back_extension_1798469855650.jpg',
+  formLateralRaises: '/src/assets/images/form_lateral_raises_1798469857112.jpg',
+  formFacePulls: '/src/assets/images/form_face_pulls_1798469857752.jpg',
+  formReverseCurl: '/src/assets/images/form_reverse_curl_1798469859539.jpg',
 };
 
 export const GOAL_LABELS: Record<GoalId, string> = {
@@ -187,6 +192,7 @@ export const WORKOUT_LIBRARY: WorkoutExerciseTemplate[] = [
   { id: 'bk-3', name: 'Lat Pulldown', category: 'Back', level: 'intermediate', sets: '4', reps: '10–12', restSec: 75, durationMin: 12, equipment: 'Cable Machine', description: 'Drive elbows down toward pockets to pull the bar smoothly to upper collarbone.' },
   { id: 'bk-4', name: 'Barbell Bent-Over Row', category: 'Back', level: 'advanced', sets: '4', reps: '6–8', restSec: 120, durationMin: 14, equipment: 'Barbell', description: 'Hinge at 45°, brace lumbar spine tightly, and row bar explosively into lower ribs.' },
   { id: 'bk-5', name: 'Weighted Pull-Ups', category: 'Back', level: 'advanced', sets: '4', reps: '6–10', restSec: 120, durationMin: 12, equipment: 'Pull-Up Bar', description: 'Start from a full dead hang and pull chin cleanly over bar without swinging hips.' },
+  { id: 'bk-6', name: 'Superman Back Extensions', category: 'Back', level: 'beginner', sets: '3', reps: '12–15', restSec: 45, durationMin: 7, equipment: 'Bodyweight / Mat', description: 'Lift chest, arms, and straight legs slightly off the mat with a neutral spine to strengthen the lower back.' },
 
   // Shoulders
   { id: 'sh-1', name: 'Seated Dumbbell Overhead Press', category: 'Shoulders', level: 'beginner', sets: '3', reps: '10–12', restSec: 60, durationMin: 9, equipment: 'Dumbbells', description: 'Press dumbbells smoothly overhead keeping ribs tucked and lower back supported.' },
@@ -199,6 +205,7 @@ export const WORKOUT_LIBRARY: WorkoutExerciseTemplate[] = [
   { id: 'bi-2', name: 'Hammer Curls', category: 'Biceps', level: 'beginner', sets: '3', reps: '12', restSec: 60, durationMin: 8, equipment: 'Dumbbells', description: 'Neutral grip builds brachialis thickness and forearm strength with wrist comfort.' },
   { id: 'bi-3', name: 'Incline Dumbbell Curls', category: 'Biceps', level: 'intermediate', sets: '3', reps: '10–12', restSec: 75, durationMin: 9, equipment: 'Dumbbells & Bench', description: 'Full stretch on the long head of the bicep from an inclined seated posture.' },
   { id: 'bi-4', name: 'Barbell Preacher Curls', category: 'Biceps', level: 'advanced', sets: '4', reps: '8–10', restSec: 90, durationMin: 11, equipment: 'EZ Bar & Bench', description: 'Strict isolation eliminating momentum for maximum hypertrophy stimulus.' },
+  { id: 'bi-5', name: 'Reverse Grip Curls', category: 'Biceps', level: 'beginner', sets: '3', reps: '12', restSec: 60, durationMin: 8, equipment: 'Dumbbells', description: 'Overhand grip targets brachioradialis and forearm extensors while keeping elbows pinned tight.' },
 
   // Triceps
   { id: 'tr-1', name: 'Bench Dips', category: 'Triceps', level: 'beginner', sets: '3', reps: '10–12', restSec: 60, durationMin: 7, equipment: 'Bodyweight / Bench', description: 'Keep hips close to the bench edge and elbows pointing straight back.' },
@@ -217,6 +224,7 @@ export const WORKOUT_LIBRARY: WorkoutExerciseTemplate[] = [
   // Core
   { id: 'cr-1', name: 'Forearm Plank', category: 'Core', level: 'beginner', sets: '3', reps: '45–60 s hold', restSec: 45, durationMin: 6, equipment: 'Bodyweight / Mat', description: 'Hold a straight neutral line from head to heels with elbows stacked beneath shoulders.' },
   { id: 'cr-2', name: 'Bodyweight Crunches', category: 'Core', level: 'beginner', sets: '3', reps: '15–20', restSec: 45, durationMin: 7, equipment: 'Bodyweight / Mat', description: 'Lift shoulder blades off the mat using abdominal tension while keeping neck relaxed.' },
+  { id: 'cr-3', name: 'Bicycle Crunches', category: 'Core', level: 'beginner', sets: '3', reps: '16–20 alternating', restSec: 45, durationMin: 7, equipment: 'Bodyweight / Mat', description: 'Alternate bringing opposite elbow toward bent knee while extending the other leg low and controlled.' },
 
   // Cardio
   { id: 'cd-1', name: 'Jumping Jacks', category: 'Cardio', level: 'beginner', sets: '3', reps: '30–45 s', restSec: 30, durationMin: 6, equipment: 'Bodyweight', description: 'Jump feet wide while sweeping arms overhead, landing softly on the balls of your feet.' },

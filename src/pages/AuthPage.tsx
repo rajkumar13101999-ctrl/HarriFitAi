@@ -1,7 +1,8 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { Activity, AlertCircle, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from '../components/BrandLogo';
 
 type AuthMode = 'login' | 'register' | 'reset';
 
@@ -107,17 +108,16 @@ export function AuthPage() {
   return (
     <div className="min-h-screen bg-navy-brand text-white flex flex-col lg:flex-row">
       {/* Left Brand Panel */}
-      <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-12 bg-dark-surface-container-lowest border-r border-dark-outline-variant">
-        <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap">
-          <div className="w-9 h-9 rounded-lg bg-lime-brand text-on-lime-brand flex items-center justify-center">
-            <Activity className="w-5 h-5" aria-hidden="true" />
-          </div>
-          <span className="font-headline font-bold text-xl tracking-tight">
-            HARRYFIT <span className="text-lime-brand">AI</span>
-          </span>
+      <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-12 bg-dark-surface-container-lowest border-r border-dark-outline-variant relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-accent-blue/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <Link to="/" className="relative z-10 inline-block w-full max-w-[300px]">
+          <BrandLogo variant="showcase" />
         </Link>
 
-        <div className="space-y-5 max-w-md">
+        <div className="space-y-5 max-w-md relative z-10">
           <h1 className="font-headline font-bold text-4xl leading-tight">
             Your private <span className="text-lime-brand">AI fitness command center</span>
           </h1>
@@ -126,7 +126,7 @@ export function AuthPage() {
             account and stays synced across desktop, tablet, and mobile.
           </p>
           <div className="flex items-start gap-3 p-4 rounded-xl bg-dark-surface-container border border-dark-outline-variant text-xs text-dark-primary">
-            <ShieldCheck className="w-5 h-5 text-lime-brand shrink-0 mt-0.5" />
+            <ShieldCheck className="w-5 h-5 text-accent-blue shrink-0 mt-0.5" />
             <p>
               Protected by verified cloud authentication and strict per-user privacy rules. No
               payment card details are ever stored.
@@ -134,21 +134,18 @@ export function AuthPage() {
           </div>
         </div>
 
-        <p className="text-xs text-dark-primary/80">
-          HARRYFIT AI &middot; Your Personal AI Fitness Coach
+        <p className="text-xs font-label tracking-wider uppercase text-dark-primary/80 relative z-10">
+          HarryFit &middot; Be Fit &bull; Be Healthy &bull; Be Happy
         </p>
       </div>
 
       {/* Right Auth Card */}
       <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md bg-light-surface-container-lowest text-navy-brand rounded-2xl p-7 sm:p-9 shadow-2xl border border-light-outline-variant">
-          <div className="lg:hidden flex items-center gap-2 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-lime-brand text-on-lime-brand flex items-center justify-center">
-              <Activity className="w-4 h-4" />
+          <div className="lg:hidden mb-6">
+            <div className="inline-block rounded-xl overflow-hidden bg-navy-brand px-3 py-2">
+              <BrandLogo variant="compact" />
             </div>
-            <span className="font-headline font-bold text-lg">
-              HARRYFIT <span className="text-light-secondary">AI</span>
-            </span>
           </div>
 
           <h2 className="font-headline font-bold text-2xl text-navy-brand">

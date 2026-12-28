@@ -1,55 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand & Semantic Colors */
-  --color-navy-brand: #101C2D;
-  --color-lime-brand: #B9F36A;
-  --color-on-lime-brand: #101C2D;
+  /* HarryFit Brand & Semantic Colors (derived from HarryFit logo: Carbon Black + Athletic Orange + Electric Blue) */
+  --color-navy-brand: #0B0F14;
+  --color-lime-brand: #FF7A00;
+  --color-on-lime-brand: #0B0F14;
+  --color-accent-blue: #1DA1F2;
+  --color-accent-blue-soft: #E0F2FE;
   --color-success: #2E7D32;
   --color-on-success: #FFFFFF;
   --color-warning: #B26A00;
   --color-on-warning: #0F0F0F;
 
   /* Light Surfaces & Typography */
-  --color-light-primary: #101C2D;
+  --color-light-primary: #0B0F14;
   --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #253143;
-  --color-light-on-primary-container: #D7E3FB;
-  --color-light-secondary: #426900;
+  --color-light-primary-container: #1C2430;
+  --color-light-on-primary-container: #E2E8F0;
+  --color-light-secondary: #C25500;
   --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #B9F36A;
-  --color-light-on-secondary-container: #101C2D;
+  --color-light-secondary-container: #FFE4CC;
+  --color-light-on-secondary-container: #0B0F14;
   --color-light-error: #BA1A1A;
   --color-light-on-error: #FFFFFF;
   --color-light-error-container: #FFDAD6;
   --color-light-on-error-container: #93000A;
-  --color-light-background: #F2F5F7;
-  --color-light-on-background: #101C2D;
-  --color-light-surface: #F2F5F7;
+  --color-light-background: #F4F6F9;
+  --color-light-on-background: #0E131B;
+  --color-light-surface: #F4F6F9;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #EBEEF0;
-  --color-light-surface-container: #E5E9EB;
-  --color-light-surface-container-high: #E0E3E5;
-  --color-light-on-surface: #101C2D;
-  --color-light-on-surface-variant: #44474C;
-  --color-light-outline: #75777D;
-  --color-light-outline-variant: #C5C6CD;
+  --color-light-surface-container-low: #ECEFF4;
+  --color-light-surface-container: #E4E8EF;
+  --color-light-surface-container-high: #DCE1E9;
+  --color-light-on-surface: #0E131B;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #CBD5E1;
 
   /* Dark Surfaces & Typography */
-  --color-dark-primary: #BBC7DE;
-  --color-dark-on-primary: #101C2D;
-  --color-dark-primary-container: #253143;
-  --color-dark-on-primary-container: #D7E3FB;
-  --color-dark-secondary: #B9F36A;
-  --color-dark-on-secondary: #101C2D;
-  --color-dark-secondary-container: #426900;
-  --color-dark-on-secondary-container: #D3FF97;
-  --color-dark-background: #101C2D;
-  --color-dark-surface-container-lowest: #0B131F;
-  --color-dark-surface-container-low: #182538;
-  --color-dark-surface-container: #253143;
-  --color-dark-surface-container-high: #313F54;
-  --color-dark-outline-variant: #3C475A;
+  --color-dark-primary: #C2CDDC;
+  --color-dark-on-primary: #0B0F14;
+  --color-dark-primary-container: #1B2330;
+  --color-dark-on-primary-container: #E2E8F0;
+  --color-dark-secondary: #FF8A1E;
+  --color-dark-on-secondary: #0B0F14;
+  --color-dark-secondary-container: #7A3400;
+  --color-dark-on-secondary-container: #FFE4CC;
+  --color-dark-background: #0B0F14;
+  --color-dark-surface-container-lowest: #070A0E;
+  --color-dark-surface-container-low: #121821;
+  --color-dark-surface-container: #1B2330;
+  --color-dark-surface-container-high: #263142;
+  --color-dark-outline-variant: #2E3A4D;
 
   /* Font Families */
   --font-display: "Instrument Sans", sans-serif;

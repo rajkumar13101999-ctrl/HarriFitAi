@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  Activity,
   ArrowRight,
   Calculator,
   CheckCircle2,
@@ -14,6 +13,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { ASSETS, formatInr, STORE_PRODUCTS } from '../data/catalog';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { BrandLogo } from '../components/BrandLogo';
 
 const FEATURE_CARDS = [
   {
@@ -50,14 +50,13 @@ export function HomePage() {
     <div className="min-h-screen bg-light-surface text-navy-brand flex flex-col">
       {/* Public Top Navigation */}
       <header className="sticky top-0 z-30 bg-navy-brand/95 backdrop-blur border-b border-dark-outline-variant text-white">
+        <div
+          className="h-[2px] w-full bg-gradient-to-r from-accent-blue via-lime-brand to-accent-blue"
+          aria-hidden="true"
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap">
-            <div className="w-8 h-8 rounded-lg bg-lime-brand text-on-lime-brand flex items-center justify-center">
-              <Activity className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <span className="font-headline font-bold text-lg tracking-tight">
-              HARRYFIT <span className="text-lime-brand">AI</span>
-            </span>
+          <Link to="/" className="flex items-center whitespace-nowrap">
+            <BrandLogo variant="compact" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-label font-medium text-dark-primary">
@@ -107,24 +106,29 @@ export function HomePage() {
         </div>
       </header>
 
-      {/* Hero Section (Stitch Dark Navy + Lime Accent) */}
+      {/* Hero Section (HarryFit Carbon Black + Athletic Orange + Electric Blue) */}
       <section className="relative bg-navy-brand text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6 relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant text-lime-brand text-xs font-label font-semibold">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              Your Personal AI Fitness Coach
-            </div>
+        <div
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-accent-blue/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-lime-brand/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22 grid lg:grid-cols-12 gap-10 items-center relative">
+          <div className="lg:col-span-6 space-y-5 relative z-10">
+            <BrandLogo variant="showcase" className="w-56 sm:w-64" />
 
             <h1 className="font-headline font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-balance">
               Train Smarter.{' '}
               <span className="text-lime-brand">Fuel Precisely.</span>{' '}
-              Track Every Rep.
+              <span className="text-accent-blue">Track Every Rep.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-dark-primary max-w-xl leading-relaxed">
-              HARRYFIT AI unites structured strength training, Indian &amp; international meal
-              planning, live form coaching, and Gemini-powered personalization inside one unified
+              HarryFit unites structured strength training, Indian &amp; international meal
+              planning, live form coaching, and AI-powered personalization inside one unified
               platform.
             </p>
 
@@ -147,7 +151,7 @@ export function HomePage() {
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-dark-primary font-label">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-lime-brand" />
+                <CheckCircle2 className="w-4 h-4 text-accent-blue" />
                 Private per-user cloud data
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -155,7 +159,7 @@ export function HomePage() {
                 Allergy &amp; diet-aware AI
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-lime-brand" />
+                <CheckCircle2 className="w-4 h-4 text-accent-blue" />
                 Mobile-ready PWA design
               </span>
             </div>
@@ -330,17 +334,14 @@ export function HomePage() {
 
       {/* Footer */}
       <footer className="mt-auto bg-navy-brand text-dark-primary border-t border-dark-outline-variant">
+        <div
+          className="h-[2px] w-full bg-gradient-to-r from-accent-blue via-lime-brand to-accent-blue"
+          aria-hidden="true"
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 text-white">
-            <div className="w-7 h-7 rounded-md bg-lime-brand text-on-lime-brand flex items-center justify-center">
-              <Activity className="w-4 h-4" />
-            </div>
-            <span className="font-headline font-bold text-base">
-              HARRYFIT <span className="text-lime-brand">AI</span>
-            </span>
-          </div>
+          <BrandLogo variant="footer" />
           <p className="text-xs leading-relaxed max-w-xl">
-            HARRYFIT AI provides general fitness, workout, and nutrition estimates for educational
+            HarryFit provides general fitness, workout, and nutrition estimates for educational
             purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified
             healthcare professional before beginning any new exercise or nutrition program.
           </p>

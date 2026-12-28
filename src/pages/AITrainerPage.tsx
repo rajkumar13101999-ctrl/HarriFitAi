@@ -482,7 +482,7 @@ export function AITrainerPage() {
                       y1="142"
                       x2="480"
                       y2="260"
-                      stroke={isGood ? '#B9F36A' : '#B26A00'}
+                      stroke={isGood ? '#FF7A00' : '#BA1A1A'}
                       strokeWidth="5"
                       strokeLinecap="round"
                     />
@@ -491,7 +491,7 @@ export function AITrainerPage() {
                       y1="260"
                       x2="362"
                       y2="238"
-                      stroke="#B9F36A"
+                      stroke="#1DA1F2"
                       strokeWidth="5"
                       strokeLinecap="round"
                     />
@@ -500,14 +500,14 @@ export function AITrainerPage() {
                       y1="238"
                       x2="408"
                       y2="376"
-                      stroke="#B9F36A"
+                      stroke="#1DA1F2"
                       strokeWidth="5"
                       strokeLinecap="round"
                     />
-                    <circle cx="400" cy="142" r="8" fill="#FFFFFF" stroke="#101C2D" strokeWidth="3" />
-                    <circle cx="480" cy="260" r="9" fill={isGood ? '#B9F36A' : '#B26A00'} stroke="#FFFFFF" strokeWidth="3" />
-                    <circle cx="362" cy="238" r="8" fill="#B9F36A" stroke="#101C2D" strokeWidth="3" />
-                    <circle cx="408" cy="376" r="7" fill="#B9F36A" stroke="#101C2D" strokeWidth="3" />
+                    <circle cx="400" cy="142" r="8" fill="#FFFFFF" stroke="#0B0F14" strokeWidth="3" />
+                    <circle cx="480" cy="260" r="9" fill={isGood ? '#FF7A00' : '#BA1A1A'} stroke="#FFFFFF" strokeWidth="3" />
+                    <circle cx="362" cy="238" r="8" fill="#1DA1F2" stroke="#0B0F14" strokeWidth="3" />
+                    <circle cx="408" cy="376" r="7" fill="#1DA1F2" stroke="#0B0F14" strokeWidth="3" />
                   </svg>
                 ) : (
                   <>

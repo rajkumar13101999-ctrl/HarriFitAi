@@ -1,7 +1,6 @@
 import { ReactNode, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Activity,
   Calculator,
   Camera,
   Dumbbell,
@@ -19,6 +18,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { EmailVerificationBanner } from './EmailVerificationBanner';
 import { AskHarryWidget } from './AskHarryWidget';
+import { BrandLogo } from './BrandLogo';
 
 interface NavItem {
   to: string;
@@ -70,14 +70,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-light-surface flex">
       {/* Persistent Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-navy-brand text-white border-r border-dark-outline-variant sticky top-0 h-screen">
-        <div className="h-16 px-5 flex items-center gap-2.5 border-b border-dark-outline-variant">
-          <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap">
-            <div className="w-8 h-8 rounded-lg bg-lime-brand text-on-lime-brand flex items-center justify-center">
-              <Activity className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <span className="font-headline font-bold text-lg tracking-tight">
-              HARRYFIT <span className="text-lime-brand">AI</span>
-            </span>
+        <div
+          className="h-[2px] w-full bg-gradient-to-r from-accent-blue via-lime-brand to-lime-brand shrink-0"
+          aria-hidden="true"
+        />
+        <div className="h-[70px] px-4 flex items-center border-b border-dark-outline-variant">
+          <Link to="/" className="flex items-center whitespace-nowrap">
+            <BrandLogo variant="compact" />
           </Link>
         </div>
 
@@ -134,14 +133,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           />
           <div className="relative w-72 max-w-[82vw] bg-navy-brand text-white flex flex-col h-full shadow-2xl">
             <div className="h-16 px-4 flex items-center justify-between border-b border-dark-outline-variant">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-lime-brand text-on-lime-brand flex items-center justify-center">
-                  <Activity className="w-4 h-4" />
-                </div>
-                <span className="font-headline font-bold text-base">
-                  HARRYFIT <span className="text-lime-brand">AI</span>
-                </span>
-              </div>
+              <BrandLogo variant="drawer" />
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}

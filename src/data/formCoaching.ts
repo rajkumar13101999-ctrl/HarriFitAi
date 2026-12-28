@@ -381,6 +381,106 @@ const SPECIFIC_COACHING: Record<string, Partial<FormCoachingProfile>> = {
       'Lower slowly while maintaining gentle shoulder tension.',
     ],
     cadenceCues: ['Sweep out slowly', 'Pause shoulder height', 'Control down'],
+    previewImage: ASSETS.formLateralRaises,
+    isSplitDemo: true,
+    startLabel: 'Start: Arms Down',
+    endLabel: 'End: Shoulder Height',
+  },
+  'Cable Face Pulls': {
+    movementPattern: 'Rear-Delt External Rotation',
+    targetTempo: '2-1-2 s',
+    primaryMetricLabel: 'Elbow Height',
+    primaryWarn: 'Dropping low',
+    primaryGood: 'High & Wide',
+    secondaryMetricLabel: 'Shoulder Rotation',
+    secondaryWarn: 'Internal hunch',
+    secondaryGood: 'External Squeeze',
+    warnTitle: 'Keep Elbows High',
+    warnIssue: 'Elbows are dropping downward and shoulders are rolling forward instead of rotating back.',
+    goodTitle: 'Rear-Delt & Posture Lock',
+    goodSummary: 'Rope pulled beside ears with forearms vertical and shoulder blades squeezed tight.',
+    steps: [
+      'Hold cable rope at chest-to-face height and step back for light tension.',
+      'Pull rope ends toward your ears while rotating thumbs gently backward.',
+      'Pause 1 second at peak squeeze before returning smoothly forward.',
+    ],
+    cadenceCues: ['Pull beside ears', 'Squeeze rear delts', 'Control forward'],
+    previewImage: ASSETS.formFacePulls,
+    isSplitDemo: true,
+    startLabel: 'Start: Arms Extended',
+    endLabel: 'End: Pull to Ears',
+  },
+  'Superman Back Extensions': {
+    movementPattern: 'Posterior Chain Extension',
+    targetTempo: '2-2-2 s',
+    primaryMetricLabel: 'Neck Position',
+    primaryWarn: 'Cranking head up',
+    primaryGood: 'Neutral Gaze',
+    secondaryMetricLabel: 'Lift Height',
+    secondaryWarn: 'Over-arching',
+    secondaryGood: 'Controlled Squeeze',
+    warnTitle: 'Keep Spine Neutral',
+    warnIssue: 'Jerking the head and chest too high strains the lower back instead of bracing evenly.',
+    goodTitle: 'Balanced Back Extension',
+    goodSummary: 'Smooth lift of chest, straight arms, and thighs with neck long and glutes engaged.',
+    steps: [
+      'Lie face down with arms extended overhead and eyes gazing at the mat.',
+      'Exhale gently as you lift chest, hands, and legs a few inches off the floor.',
+      'Hold 2 seconds squeezing glutes and back, then lower softly down.',
+    ],
+    cadenceCues: ['Lift smoothly up', 'Hold 2 seconds', 'Lower flat gently'],
+    previewImage: ASSETS.formBackExtension,
+    isSplitDemo: true,
+    startLabel: 'Start: Flat Prone',
+    endLabel: 'End: Lifted Squeeze',
+  },
+  'Bicycle Crunches': {
+    movementPattern: 'Rotational Core Control',
+    targetTempo: '2-1-2 s',
+    primaryMetricLabel: 'Torso Twist',
+    primaryWarn: 'Pulling elbow only',
+    primaryGood: 'Full Shoulder Rotate',
+    secondaryMetricLabel: 'Lower Back',
+    secondaryWarn: 'Arching off mat',
+    secondaryGood: 'Anchored Flat',
+    warnTitle: 'Rotate From Your Ribs',
+    warnIssue: 'Tugging the neck or rushing legs turns bicycle crunches into momentum instead of oblique work.',
+    goodTitle: 'Crisp Alternating Twist',
+    goodSummary: 'Lower back anchored, extended leg hovering steady, shoulder rotating smoothly across.',
+    steps: [
+      'Keep fingertips lightly beside ears and anchor lower back to the mat.',
+      'Twist opposite shoulder toward the bent knee while straightening the other leg.',
+      'Pause briefly on each side before switching cleanly under control.',
+    ],
+    cadenceCues: ['Twist right side', 'Hold brief squeeze', 'Switch left side'],
+    previewImage: ASSETS.formBicycleCrunches,
+    isSplitDemo: true,
+    startLabel: 'Side A: Right to Left',
+    endLabel: 'Side B: Left to Right',
+  },
+  'Reverse Grip Curls': {
+    movementPattern: 'Pronated Elbow Flexion',
+    targetTempo: '2-1-2 s',
+    primaryMetricLabel: 'Wrist Line',
+    primaryWarn: 'Curling / Bent',
+    primaryGood: 'Straight & Locked',
+    secondaryMetricLabel: 'Elbow Drift',
+    secondaryWarn: 'Swinging forward',
+    secondaryGood: 'Pinned at Ribs',
+    warnTitle: 'Lock Wrists Straight',
+    warnIssue: 'Wrists are bending backward or elbows are drifting forward, reducing forearm and bicep tension.',
+    goodTitle: 'Strict Overhand Curl',
+    goodSummary: 'Palms facing down, upper arms quiet at ribs, controlled full-range lowering.',
+    steps: [
+      'Grip dumbbells overhand (palms facing thighs) with wrists straight.',
+      'Keep elbows pinned lightly by your sides as you curl to chest height.',
+      'Lower slowly for 2 full seconds while maintaining overhand alignment.',
+    ],
+    cadenceCues: ['Curl overhand up', 'Hold wrist straight', 'Lower slow: 2, 1'],
+    previewImage: ASSETS.formReverseCurl,
+    isSplitDemo: true,
+    startLabel: 'Start: Overhand Hang',
+    endLabel: 'End: Top Curl',
   },
   'Dumbbell Bicep Curls': {
     movementPattern: 'Elbow Flexion',
@@ -473,7 +573,47 @@ function resolveExerciseImage(
   if (/plank|hollow hold/.test(lower)) {
     return { previewImage: ASSETS.formPlank, isSplitDemo: false };
   }
-  if (/crunch|sit-?up|ab roll|bicycle|russian twist/.test(lower)) {
+  if (/bicycle/.test(lower)) {
+    return {
+      previewImage: ASSETS.formBicycleCrunches,
+      isSplitDemo: true,
+      startLabel: 'Side A: Right to Left',
+      endLabel: 'Side B: Left to Right',
+    };
+  }
+  if (/back extension|superman|hyperextension|backward extension/.test(lower)) {
+    return {
+      previewImage: ASSETS.formBackExtension,
+      isSplitDemo: true,
+      startLabel: 'Start: Flat Prone',
+      endLabel: 'End: Lifted Squeeze',
+    };
+  }
+  if (/lateral raise/.test(lower)) {
+    return {
+      previewImage: ASSETS.formLateralRaises,
+      isSplitDemo: true,
+      startLabel: 'Start: Arms Down',
+      endLabel: 'End: Shoulder Height',
+    };
+  }
+  if (/face pull/.test(lower)) {
+    return {
+      previewImage: ASSETS.formFacePulls,
+      isSplitDemo: true,
+      startLabel: 'Start: Arms Extended',
+      endLabel: 'End: Pull to Ears',
+    };
+  }
+  if (/reverse curl|backward curl|reverse grip/.test(lower)) {
+    return {
+      previewImage: ASSETS.formReverseCurl,
+      isSplitDemo: true,
+      startLabel: 'Start: Overhand Hang',
+      endLabel: 'End: Top Curl',
+    };
+  }
+  if (/crunch|sit-?up|ab roll|russian twist/.test(lower)) {
     return {
       previewImage: ASSETS.formCrunches,
       isSplitDemo: true,
@@ -498,7 +638,7 @@ function resolveExerciseImage(
   if (/row/.test(lower)) {
     return { previewImage: ASSETS.formBackRow, isSplitDemo: false };
   }
-  if (/shoulder|overhead|military|arnold|lateral raise|face pull|delt/.test(lower)) {
+  if (/shoulder|overhead|military|arnold|delt/.test(lower)) {
     return { previewImage: ASSETS.formShoulderPress, isSplitDemo: false };
   }
   if (/bicep|curl|hammer|preacher/.test(lower)) {
