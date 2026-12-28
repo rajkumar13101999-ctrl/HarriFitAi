@@ -1,0 +1,99 @@
+1. Architecture Overview
+Pattern: Full-stack TypeScript single-repo app (React SPA served through an Express backend).
+Dev Runtime: tsx server.ts mounts Vite middleware (middlewareMode: true) on port 3000.
+Production Runtime: vite build bundles the client into dist/ (copying /src/assets into dist/src/assets via a custom plugin in vite.config.ts), and node server.ts serves static assets + SPA fallback + /api/* endpoints.
+State & Persistence: Client-side Firebase Auth + Cloud Firestore (Enterprise edition) for per-user cloud data; localStorage is used only for optional device-local progress photo previews.
+2. Tech Stack & Dependencies (package.json)
+Layer	Packages
+UI & Core	react ^19.0.1, react-dom ^19.0.1, lucide-react ^0.546.0
+Routing	react-router-dom ^7.18.8
+Charts	recharts ^3.11.3 (bar & line charts)
+Styling	tailwindcss ^4.3.3, @tailwindcss/vite ^4.3.3, Google Fonts (Instrument Sans, Alata, Red Hat Mono)
+Backend	express ^4.21.2, dotenv ^17.2.3
+AI SDK	@google/genai ^2.4.0 (server-side only via Interactions API)
+Database & Auth	firebase ^13.5.1
+Build & Tooling	vite ^8.3.0, @vitejs/plugin-react ^6.1.1, typescript ^7.0.2, tsx ^4.21.0, esbuild ^0.25.0
+Design Tokens (src/index.css):
+Tailwind v4 @theme custom palette: Navy Brand #101C2D, Lime Brand #B9F36A, Light Surface #F2F5F7, Dark Surface variants (#0B131F–#313F54), Semantic Success #2E7D32, Warning #B26A00, Error #BA1A1A.
+Fonts: --font-display/--font-headline/--font-label (Instrument Sans), --font-body (Alata), --font-mono (Red Hat Mono).
+Utility classes: .tabular-nums, .text-balance, prefers-reduced-motion support.
+3. Client Routes & Pages (src/App.tsx)
+Route	Component	Access	Key Purpose
+/	HomePage.tsx	Public	Landing page, hero, features, store preview, form coach spotlight
+/auth	AuthPage.tsx	Public	Sign In, Register, Forgot Password, Google Sign-In
+/calculator	ProteinCalculatorPage.tsx	Public (syncs if signed in)	Mifflin-St Jeor calorie & protein estimator, consumed vs remaining, save to profile
+/store	StorePage.tsx	Public (cart/orders require verified auth)	Supplement catalog, category filter, product details modal, cart drawer, checkout, order history
+/onboarding	OnboardingPage.tsx	Protected	3-step onboarding (12 profile fields + starting weight log)
+/dashboard	DashboardPage.tsx	Protected	Real Firestore KPIs, water quick-add (+250ml), today's AI workout card, Recharts calorie & weight charts
+/coach	AICoachPage.tsx	Protected	Full-screen AI Fitness Coach with saved threads, structured 7-day workout & daily meal plan generators
+/workouts	WorkoutsPage.tsx	Protected	Exercise library (6 muscle groups × 3 levels), live workout timer & logger, AI WeeklyPlanPanel, workout history, embedded AITrainerPage
+/nutrition	NutritionPage.tsx	Protected	Date-based meal log (breakfast/lunch/dinner/snack), searchable Indian/international food catalog, custom meal entry, water tracker
+/progress	ProgressPage.tsx	Protected	Weight & body measurements form, Recharts weekly/monthly trend & consistency charts, device-local photo previews
+/profile	ProfilePage.tsx	Protected	Profile editing, target recalculation, Free/Pro subscription preview, JSON backup export, sign out
+/admin	AdminDashboardPage.tsx	Protected (requireAdmin)	Member directory (Firestore query) & supplement inventory table
+Shared UI Components (src/components/):
+AppLayout.tsx — Persistent desktop left sidebar (w-64), top bar, mobile slide-out drawer, 5-tab mobile bottom nav (Home, Workouts, AI Coach, Nutrition, Profile), floating AskHarryWidget (hidden on /coach).
+AskHarryWidget.tsx — Floating mini chat drawer connected to /api/harry/chat.
+WeeklyPlanPanel.tsx — Gemini-powered 7-day workout plan customizer/viewer with Firestore persistence & one-click timer launch.
+ProtectedRoute.tsx — Auth readiness, redirect to /auth, optional admin guard.
+EmailVerificationBanner.tsx — Resend verification / refresh status banner for unverified email users.
+ErrorBoundary.tsx — React error boundary parsing structured FirestoreErrorInfo errors.
+ImageWithFallback.tsx — Resilient <img> wrapper with branded fallback.
+4. Backend API Endpoints (server.ts)
+All routes are Express JSON endpoints (express.json({ limit: '1mb' })):
+Method & Path	Purpose	Notes
+POST /api/harry/chat	Conversational AI Fitness Coach	Accepts { message, history, context }. Uses gemini-helium via ai.interactions.create (store: false, thinking_level: 'low'). Keeps last 12 history turns.
+POST /api/harry/workout-plan	Structured 7-day workout plan generator	Accepts { context, daysPerWeek (3–6), sessionDurationMin (20–90), focusNotes }. Returns JSON schema: planName, summary, weeklySplitType, coachNote, daysPerWeek, sessionDurationMin, generatedAt, and days[] (each with day, focus, isRestDay, durationMin, warmup, exercises[{ name, sets, reps, restSec, tip }], cooldown).
+POST /api/harry/meal-plan	Structured 1-day whole-food meal plan	Accepts { context }. Returns JSON schema { note, meals[{ mealType, name, calories, protein, carbs, fat, isVeg }] }. Strictly enforces diet preference and allergies.
+POST /api/payments/create-order	Order initialization (Razorpay or Sandbox)	Expects { items: [{ productId, name, priceInr, qty }], paymentMethod }. Returns paymentMode: 'sandbox' (recorded_sandbox) when RAZORPAY_KEY_ID/RAZORPAY_KEY_SECRET are unset; calls Razorpay REST API when configured. Never handles raw card numbers.
+GET /api/health	Runtime capability check	Returns { ok, geminiConfigured, paymentsConfigured }.
+5. AI Integration Details
+SDK & API: @google/genai using the modern Interactions API (ai.interactions.create).
+Model: gemini-helium.
+Privacy: store: false on every call; GEMINI_API_KEY stays strictly server-side (process.env.GEMINI_API_KEY).
+Context Injection: formatProfileContext() injects name, age, height, current/target weight, goal, experience, home/gym preference, equipment, diet mode, activity level, allergies, macro targets, daily consumption, water, and workout count.
+Safety System Instructions: Strictly forbids medical diagnosis/treatment claims or prescribing supplements, enforces allergy/diet restrictions, and directs users to stop and seek professional care for pain, dizziness, or chest pain.
+6. Firebase Auth & Firestore Setup
+Config: firebase-applet-config.json (projectId: gen-lang-client-0388506672, firestoreDatabaseId: ai-studio-208174cc-8e69-4060-ace3-58eb93a470c0).
+Client Init (src/lib/firebase.ts): Uses getFirestore(app, firebaseConfig.firestoreDatabaseId) explicitly, runs startup testConnection(), defines OperationType, FirestoreErrorInfo, and handleFirestoreError().
+Auth Providers (src/context/AuthContext.tsx): Google Sign-In (signInWithPopup), Email/Password login & registration (createUserWithEmailAndPassword + sendEmailVerification), password reset (sendPasswordResetEmail), and isAdmin gating (tharish@comtronusa.com + verified email).
+Schema & CRUD: Synchronized across firebase-blueprint.json, firestore.rules, src/types.ts, and src/lib/firestoreService.ts.
+Firestore Collections:
+/users/{userId} — UserProfile (fitness profile, preferences, targets, onboarding status, subscription tier)
+/users/{userId}/private/account — UserAccountPrivate (isolated email PII)
+/users/{userId}/workouts/{sessionId} — WorkoutSession (completed workout logs)
+/users/{userId}/workoutPlans/current — WeeklyWorkoutPlan (active saved Gemini plan; daysJson validated string ≤ 25,000 chars)
+/users/{userId}/nutrition/{dateKey} — NutritionDay (daily water & macro totals)
+/users/{userId}/nutrition/{dateKey}/entries/{entryId} — NutritionEntry (individual meal items)
+/users/{userId}/progress/{recordId} — ProgressRecord (weight, body fat, measurements, notes, optional photoLabel)
+/users/{userId}/conversations/{conversationId} — Conversation (AI Coach thread headers)
+/users/{userId}/conversations/{conversationId}/messages/{messageId} — ConversationMessage (chat messages)
+/users/{userId}/cart/{productId} — CartItem (persistent cart)
+/users/{userId}/orders/{orderId} — Order (immutable sandbox/pending order records for users)
+/users/{userId}/subscriptions/current — Subscription (free / pro tier status)
+/admins/{uid} — Admin lookup collection (client read/write locked)
+7. Security Rules (firestore.rules — Deployed)
+Global default-deny catch-all (match /{document=**} { allow read, write: if false; }).
+Enforces request.auth.token.email_verified == true for owner reads/writes and admin access.
+Strict ID regex validation (^[a-zA-Z0-9_\-]+$), date-key regex (^\d{4}-\d{2}-\d{2}$), numeric range checks, and string length caps matching firebase-blueprint.json.
+Immutable ownerId and createdAt, request.time timestamp enforcement, strict hasAll/hasOnly on create, and action-scoped diff().affectedKeys().hasOnly(...) on update.
+All list queries in src/lib/firestoreService.ts filter by ownerId == uid and apply explicit limit(...) bounds.
+8. Static Data & Assets
+Catalog (src/data/catalog.ts): calculateTargets() (Mifflin-St Jeor + goal protein multipliers), WORKOUT_LIBRARY (28 exercises across 6 muscle groups × 3 levels), WEEKLY_SCHEDULE_TEMPLATE, FOOD_CATALOG (20 Indian & international items), STORE_PRODUCTS (6 SKUs with ingredients & nutrition facts).
+Generated Images (src/assets/images/): 6 assets (hero cable athlete, whey/plant/creatine supplements, strength program, AI squat side-profile aligned to SVG joint overlay coordinates on 800×450 viewBox in AITrainerPage.tsx).
+Permissions (metadata.json): requestFramePermissions: ["camera"], majorCapabilities: ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"].
+9. Scripts & Environment Variables
+Scripts (package.json):
+npm run dev → tsx server.ts
+npm run build → vite build
+npm run start → node server.ts
+npm run lint → tsc --noEmit
+npm run clean → rm -rf dist server.js
+Environment Variables (.env.example / Settings → Secrets):
+GEMINI_API_KEY — required for Gemini AI endpoints.
+APP_URL — runtime host URL.
+RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET — optional; enables live Razorpay order creation instead of sandbox mode.
+10. Current Notes & Follow-Ups
+Checkout Payload Mismatch: src/pages/StorePage.tsx currently posts { amountInr, paymentMethod, itemsCount } to /api/payments/create-order, while server.ts expects { items: [{ productId, name, priceInr, qty }], paymentMethod } and returns 400 if items is missing. Let me know if you want me to align that call.
+Email/Password Auth: Requires enabling Email/Password in Firebase Console → Authentication → Sign-in method (Google Sign-In works immediately).
+Progress Photos: Stored locally in the browser via localStorage (harryfit_progress_photo_<id>) rather than cloud object storage, with only the optional photoLabel synced to Firestore.
