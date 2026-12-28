@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARRYFIT AI — Fitness Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="745e29fb4b2844b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#101C2D',
+        'lime-brand': '#B9F36A',
+        'on-lime-brand': '#101C2D',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#B26A00',
+        'on-warning': '#0F0F0F',
+        'light-primary': '#101C2D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#253143',
+        'light-on-primary-container': '#D7E3FB',
+        'light-secondary': '#426900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B9F36A',
+        'light-on-secondary-container': '#101C2D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F5F7',
+        'light-on-background': '#101C2D',
+        'light-surface': '#F2F5F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBEEF0',
+        'light-surface-container': '#E5E9EB',
+        'light-surface-container-high': '#E0E3E5',
+        'light-on-surface': '#101C2D',
+        'light-on-surface-variant': '#44474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'dark-primary': '#BBC7DE',
+        'dark-on-primary': '#101C2D',
+        'dark-primary-container': '#253143',
+        'dark-on-primary-container': '#D7E3FB',
+        'dark-secondary': '#B9F36A',
+        'dark-on-secondary': '#101C2D',
+        'dark-secondary-container': '#426900',
+        'dark-on-secondary-container': '#D3FF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101C2D',
+        'dark-on-background': '#F2F5F7',
+        'dark-surface': '#101C2D',
+        'dark-surface-container-lowest': '#0B131F',
+        'dark-surface-container-low': '#182538',
+        'dark-surface-container': '#253143',
+        'dark-surface-container-high': '#313F54',
+        'dark-on-surface': '#F2F5F7',
+        'dark-on-surface-variant': '#BBC7DE',
+        'dark-outline': '#8591A7',
+        'dark-outline-variant': '#3C475A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-metric': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Navigation Shell (exact parity with Home) -->
+    <header class="sticky top-0 z-40 bg-navy-brand text-light-on-primary border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="../home/GoFitProHome.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-brand rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-lime-brand text-on-lime-brand">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight text-light-on-primary" data-design-text-token="title-lg">HARRYFIT AI</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="../home/GoFitProHome.html" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Home</a>
+          <a href="FitnessDashboard.html" class="font-label text-label-lg text-lime-brand border-b-2 border-lime-brand py-xs" data-design-text-token="label-lg">Dashboard</a>
+          <a href="#meal-routine" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Nutrition</a>
+          <a href="#workout-routine" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Workouts</a>
+          <a href="../home/GoFitProHome.html#store" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Store</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <span class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded-full bg-dark-surface-container text-light-on-primary font-label text-label-sm border border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-lime-brand" aria-hidden="true"></span>
+            Muscle Gain · 70 kg
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- Dashboard Title Row -->
+      <section class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Fitness &amp; Protein Dashboard</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Monday, Dec 28 · Target range: 112–154 g protein/day</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <a href="../home/GoFitProHome.html#protein-calculator" class="px-md py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            Recalculate Target
+          </a>
+          <button type="button" onclick="logQuickShake()" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-lime-brand text-on-lime-brand font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span>Log 25 g Shake</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Top 4 Glanceable Metric Cards -->
+      <section aria-label="Daily Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+
+        <!-- 1. Daily Protein Consumption -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-md h-full">
+          <header class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Daily Protein</span>
+            <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">nutrition</span>
+          </header>
+          <div class="flex items-baseline gap-xs">
+            <span id="dash-protein-val" class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">85 g</span>
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums">/ 140 g</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div id="dash-protein-bar" class="h-full rounded-full bg-lime-brand transition-all duration-surface-enter" style="width: 61%;"></div>
+            </div>
+            <span id="dash-protein-rem" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">55 g remaining today</span>
+          </div>
+        </article>
+
+        <!-- 2. Daily Calorie Intake -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-md h-full">
+          <header class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Calorie Intake</span>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">local_fire_department</span>
+          </header>
+          <div class="flex items-baseline gap-xs">
+            <span class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">1,840</span>
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums">/ 2,450 kcal</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width: 75%;"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">610 kcal remaining</span>
+          </div>
+        </article>
+
+        <!-- 3. Water Intake -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-md h-full">
+          <header class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Water Intake</span>
+            <button type="button" onclick="addWater()" aria-label="Add 250ml water" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low hover:bg-lime-brand text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            </button>
+          </header>
+          <div class="flex items-baseline gap-xs">
+            <span id="dash-water-val" class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">2.4 L</span>
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums">/ 3.5 L</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div id="dash-water-bar" class="h-full rounded-full bg-light-secondary" style="width: 69%;"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tap + to log 250 ml glass</span>
+          </div>
+        </article>
+
+        <!-- 4. Workout Completion -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-navy-brand text-light-on-primary rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+          <header class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-light-on-primary-container" data-design-text-token="label-lg">Workout Completion</span>
+            <span class="material-symbols-outlined text-lime-brand" aria-hidden="true">fitness_center</span>
+          </header>
+          <div class="flex items-baseline gap-xs">
+            <span id="dash-workout-val" class="font-mono text-mono-metric text-light-on-primary tabular-nums" data-design-text-token="mono-metric">3 / 4</span>
+            <span class="font-body text-body-md text-light-on-primary-container">exercises</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="w-full h-2.5 rounded-full bg-dark-surface-container overflow-hidden">
+              <div id="dash-workout-bar" class="h-full rounded-full bg-lime-brand transition-all duration-surface-enter" style="width: 75%;"></div>
+            </div>
+            <span class="font-label text-label-sm text-lime-brand" data-design-text-token="label-sm">Upper Body Push · 75% complete</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Main Workspace: Daily Meal Routine + Weekly Progress & Weight -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+        <!-- Daily Protein Routine (Module C) -->
+        <article id="meal-routine" class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-lg">
+          <header class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Daily Protein Routine</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Check off meals as you eat to update your daily protein total.</p>
+            </div>
+            <div class="inline-flex rounded-full bg-light-surface-container-low p-xs border border-light-outline-variant" role="group" aria-label="Dietary preference">
+              <button type="button" id="btn-nonveg" onclick="setDiet(&#39;nonveg&#39;)" class="px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Non-Veg</button>
+              <button type="button" id="btn-veg" onclick="setDiet(&#39;veg&#39;)" class="px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">Vegetarian</button>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-sm uppercase">
+                  <th class="py-sm pr-md">Done</th>
+                  <th class="py-sm pr-md">Time</th>
+                  <th class="py-sm pr-md">Meal</th>
+                  <th class="py-sm text-right">Protein</th>
+                </tr>
+              </thead>
+              <tbody id="meal-tbody" class="divide-y divide-light-surface-container-low font-body text-body-md">
+                <tr>
+                  <td class="py-md pr-md"><input type="checkbox" checked onchange="recalcMeals()" data-protein="20" class="w-5 h-5 rounded text-light-secondary focus:ring-lime-brand"></td>
+                  <td class="py-md pr-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">7:30 AM</td>
+                  <td class="py-md pr-md text-light-on-surface meal-name" data-nonveg="Eggs and milk" data-veg="Oats, milk &amp; soaked almonds">Eggs and milk</td>
+                  <td class="py-md text-right font-mono text-label-lg text-light-secondary tabular-nums">20 g</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-md"><input type="checkbox" checked onchange="recalcMeals()" data-protein="10" class="w-5 h-5 rounded text-light-secondary focus:ring-lime-brand"></td>
+                  <td class="py-md pr-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10:30 AM</td>
+                  <td class="py-md pr-md text-light-on-surface meal-name" data-nonveg="Greek yogurt" data-veg="Greek yogurt">Greek yogurt</td>
+                  <td class="py-md text-right font-mono text-label-lg text-light-secondary tabular-nums">10 g</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-md"><input type="checkbox" checked onchange="recalcMeals()" data-protein="30" class="w-5 h-5 rounded text-light-secondary focus:ring-lime-brand"></td>
+                  <td class="py-md pr-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1:00 PM</td>
+                  <td class="py-md pr-md text-light-on-surface meal-name" data-nonveg="Chicken / Paneer" data-veg="Grilled Paneer &amp; quinoa">Chicken / Paneer</td>
+                  <td class="py-md text-right font-mono text-label-lg text-light-secondary tabular-nums">30 g</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-md"><input type="checkbox" checked onchange="recalcMeals()" data-protein="25" class="w-5 h-5 rounded text-light-secondary focus:ring-lime-brand"></td>
+                  <td class="py-md pr-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4:30 PM</td>
+                  <td class="py-md pr-md text-light-on-surface meal-name" data-nonveg="Protein shake" data-veg="Plant / Whey protein shake">Protein shake</td>
+                  <td class="py-md text-right font-mono text-label-lg text-light-secondary tabular-nums">25 g</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-md"><input type="checkbox" onchange="recalcMeals()" data-protein="20" class="w-5 h-5 rounded text-light-secondary focus:ring-lime-brand"></td>
+                  <td class="py-md pr-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">8:00 PM</td>
+                  <td class="py-md pr-md text-light-on-surface meal-name" data-nonveg="Dal and paneer" data-veg="Dal and paneer">Dal and paneer</td>
+                  <td class="py-md text-right font-mono text-label-lg text-light-secondary tabular-nums">20 g</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Right Column: Weekly Progress & Weight Tracking -->
+        <div class="lg:col-span-5 flex flex-col gap-lg">
+
+          <!-- Weekly Protein Consistency -->
+          <article class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Weekly Protein Progress</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">5 of 7 days on target (140 g)</p>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm tabular-nums">+12% vs last wk</span>
+            </header>
+
+            <div class="grid grid-cols-7 gap-sm items-end h-36 pt-md">
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="w-full rounded-sm bg-lime-brand" style="height: 88%;"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">M</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="w-full rounded-sm bg-lime-brand" style="height: 94%;"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">T</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="w-full rounded-sm bg-light-surface-container-high" style="height: 68%;"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">W</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="w-full rounded-sm bg-lime-brand" style="height: 92%;"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">T</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="w-full rounded-sm bg-lime-brand" style="height: 100%;"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">F</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="w-full rounded-sm bg-lime-brand" style="height: 86%;"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">S</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="w-full rounded-sm bg-light-primary" style="height: 61%;"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface">S</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Weight Tracking -->
+          <article class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Weight Tracking</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Goal: 73.0 kg lean mass</p>
+              </div>
+              <span class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">70.4 kg</span>
+            </header>
+            <svg viewBox="0 0 300 70" class="w-full h-16 overflow-visible" aria-label="4-week weight trend">
+              <polyline fill="none" stroke="#101C2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="10,55 70,50 130,44 190,38 250,28 290,22"></polyline>
+              <circle cx="290" cy="22" r="5" fill="#B9F36A" stroke="#101C2D" stroke-width="2"></circle>
+            </svg>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
+              <span>4 wks ago: 69.6 kg</span>
+              <span class="text-light-secondary">+0.8 kg lean trend</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Today's Workout Routine + Supplement Quick Restock -->
+      <section id="workout-routine" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+        <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+          <header class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Today&#39;s Workout Routine</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Upper Body Push · 45 min</p>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm">Day 1 of 5</span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex items-center justify-between p-md rounded-md bg-light-surface-container-low cursor-pointer">
+              <div class="flex items-center gap-sm">
+                <input type="checkbox" checked onchange="recalcWorkouts()" class="workout-chk w-5 h-5 rounded text-light-secondary focus:ring-lime-brand">
+                <span class="font-label text-label-lg text-light-on-surface">Barbell Bench Press</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4 × 8</span>
+            </label>
+            <label class="flex items-center justify-between p-md rounded-md bg-light-surface-container-low cursor-pointer">
+              <div class="flex items-center gap-sm">
+                <input type="checkbox" checked onchange="recalcWorkouts()" class="workout-chk w-5 h-5 rounded text-light-secondary focus:ring-lime-brand">
+                <span class="font-label text-label-lg text-light-on-surface">Overhead Dumbbell Press</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3 × 10</span>
+            </label>
+            <label class="flex items-center justify-between p-md rounded-md bg-light-surface-container-low cursor-pointer">
+              <div class="flex items-center gap-sm">
+                <input type="checkbox" checked onchange="recalcWorkouts()" class="workout-chk w-5 h-5 rounded text-light-secondary focus:ring-lime-brand">
+                <span class="font-label text-label-lg text-light-on-surface">Cable Chest Flyes</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3 × 12</span>
+            </label>
+            <label class="flex items-center justify-between p-md rounded-md bg-light-surface-container-low cursor-pointer">
+              <div class="flex items-center gap-sm">
+                <input type="checkbox" onchange="recalcWorkouts()" class="workout-chk w-5 h-5 rounded text-light-secondary focus:ring-lime-brand">
+                <span class="font-label text-label-lg text-light-on-surface">Tricep Rope Pushdown</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3 × 15</span>
+            </label>
+          </div>
+        </article>
+
+        <article class="lg:col-span-4 bg-navy-brand text-light-on-primary rounded-lg p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYZVaQqrPIQ0_dZu9TL1mFSa8TMzy7WJ4pXkQ8uX5cblIEgoGVjxc_q0L2-K2EJsEUvs7RJ82OVnWcNevhMF8cbBVkKI1V1BODE1lmUnSiRRfXVvjUxIp1k4hPmdqTirNKY6qFhsQNlxtgB_7KPrl6Px2WOWWsCJhtZQztHAwNZBqg0ZfGTr4ToPj4Dh9RrqCeMFFtb5Q4LQEoLcaOa6F8gy_YpE4ahlXH3WyYg468K41SfVeHPPrf" alt="Whey Protein Isolate" class="w-20 h-20 rounded-md object-cover border border-dark-outline-variant shrink-0" data-stitch-original-src="3402fb94a2dfc360===../../images/supplement_whey.jpg">
+            <div>
+              <span class="font-label text-label-sm text-lime-brand uppercase">Post-Workout Fuel</span>
+              <h3 class="font-headline text-title-lg text-light-on-primary mt-xs">Whey Protein Isolate</h3>
+              <p class="font-mono text-mono-sm text-light-on-primary-container mt-xs">27 g protein · ₹2,499</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-sm pt-md border-t border-dark-outline-variant">
+            <a href="../home/GoFitProHome.html#store" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary">View store</a>
+            <button type="button" onclick="alert(&#39;Razorpay UPI / Card checkout opened for Whey Protein Isolate (₹2,499)&#39;)" class="px-md py-sm rounded-full bg-lime-brand text-on-lime-brand font-label text-label-lg hover:opacity-90">Buy via UPI</button>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-navy-brand text-light-on-primary-container border-t border-dark-outline-variant mt-xl">
+      <div class="max-w-7xl mx-auto px-lg py-lg flex flex-wrap items-center justify-between gap-md">
+        <span class="font-body text-body-md" data-design-text-token="body-md">HARRYFIT AI · Your Personal AI Fitness Coach</span>
+        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Secured by Razorpay UPI · Cards · Net Banking</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const proteinTarget = 140;
+    let waterLiters = 2.4;
+
+    function recalcMeals() {
+      const checks = document.querySelectorAll('#meal-tbody input[type="checkbox"]');
+      let sum = 0;
+      checks.forEach(c => {
+        if (c.checked) sum += parseInt(c.dataset.protein, 10);
+      });
+      updateProteinUI(sum);
+    }
+
+    function logQuickShake() {
+      const current = parseInt(document.getElementById('dash-protein-val').textContent, 10) || 0;
+      updateProteinUI(current + 25);
+    }
+
+    function updateProteinUI(grams) {
+      const rem = Math.max(0, proteinTarget - grams);
+      const pct = Math.min(100, Math.round((grams / proteinTarget) * 100));
+      document.getElementById('dash-protein-val').textContent = grams + ' g';
+      document.getElementById('dash-protein-bar').style.width = pct + '%';
+      document.getElementById('dash-protein-rem').textContent = rem > 0 ? `${rem} g remaining today` : 'Daily goal reached!';
+    }
+
+    function setDiet(mode) {
+      const btnNonVeg = document.getElementById('btn-nonveg');
+      const btnVeg = document.getElementById('btn-veg');
+      if (mode === 'veg') {
+        btnVeg.className = 'px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        btnNonVeg.className = 'px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+      } else {
+        btnNonVeg.className = 'px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        btnVeg.className = 'px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+      }
+      document.querySelectorAll('.meal-name').forEach(el => {
+        el.textContent = mode === 'veg' ? el.dataset.veg : el.dataset.nonveg;
+      });
+    }
+
+    function addWater() {
+      waterLiters = Math.min(5.0, +(waterLiters + 0.25).toFixed(2));
+      const pct = Math.min(100, Math.round((waterLiters / 3.5) * 100));
+      document.getElementById('dash-water-val').textContent = waterLiters.toFixed(1) + ' L';
+      document.getElementById('dash-water-bar').style.width = pct + '%';
+    }
+
+    function recalcWorkouts() {
+      const boxes = document.querySelectorAll('.workout-chk');
+      let done = 0;
+      boxes.forEach(b => { if (b.checked) done++; });
+      const pct = Math.round((done / boxes.length) * 100);
+      document.getElementById('dash-workout-val').textContent = `${done} / ${boxes.length}`;
+      document.getElementById('dash-workout-bar').style.width = pct + '%';
+    }
+  </script>
+
+  <!-- Floating Ask Harry AI Coach Chatbot -->
+  <button type="button" id="harry-fab" onclick="toggleHarryChat()" aria-label="Open Harry AI Fitness Coach chat" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-sm px-lg py-md rounded-full bg-navy-brand text-light-on-primary border border-dark-outline-variant shadow-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-brand">
+    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-lime-brand text-on-lime-brand">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">smart_toy</span>
+    </span>
+    <span class="font-label text-label-lg" data-design-text-token="label-lg">Ask Harry</span>
+  </button>
+
+  <aside id="harry-chatbot" aria-label="HARRYFIT AI Coach Chat" class="hidden fixed bottom-24 right-6 z-50 w-96 max-w-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-xl flex flex-col overflow-hidden">
+    <header class="bg-navy-brand text-light-on-primary px-lg py-md flex items-center justify-between border-b border-dark-outline-variant">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-lime-brand text-on-lime-brand">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-label-lg text-light-on-primary">Harry · AI Fitness Coach</h2>
+          <span class="font-label text-label-sm text-lime-brand flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-lime-brand inline-block" aria-hidden="true"></span>
+            Online · Adaptive Workouts
+          </span>
+        </div>
+      </div>
+      <button type="button" onclick="toggleHarryChat()" aria-label="Close chat" class="w-8 h-8 rounded-full hover:bg-dark-surface-container flex items-center justify-center text-light-on-primary">
+        <span class="material-symbols-outlined text-title-lg">close</span>
+      </button>
+    </header>
+
+    <div id="harry-messages" class="p-md flex flex-col gap-md bg-light-surface">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md font-body text-body-md text-light-on-surface">
+        Hey! I&#39;m Harry, your personal AI Fitness Coach. Not feeling 100% today or short on time? Tap a prompt below or ask me for a custom workout.
+      </div>
+      <div class="flex flex-wrap gap-xs">
+        <button type="button" onclick="sendPreset(&#39;unwell-biceps&#39;)" class="text-left px-md py-xs rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+          Feeling unwell · 30-min Bicep/Arm workout
+        </button>
+        <button type="button" onclick="sendPreset(&#39;mobility&#39;)" class="text-left px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+          Low-energy 20-min recovery
+        </button>
+      </div>
+    </div>
+
+    <form onsubmit="handleHarrySubmit(event)" class="p-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center gap-sm">
+      <input id="harry-input" type="text" placeholder="Ask Harry for a 30-min workout..." class="flex-1 px-md py-sm rounded-full bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-lime-brand focus:outline-none">
+      <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy-brand text-lime-brand hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-lg">send</span>
+      </button>
+    </form>
+  </aside>
+
+  <script>
+    function toggleHarryChat() {
+      document.getElementById('harry-chatbot').classList.toggle('hidden');
+    }
+
+    function appendHarryBubble(text, isUser) {
+      const box = document.getElementById('harry-messages');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'self-end max-w-[85%] bg-navy-brand text-light-on-primary rounded-md p-md font-body text-body-md'
+        : 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md font-body text-body-md text-light-on-surface whitespace-pre-line';
+      div.textContent = text;
+      box.appendChild(div);
+    }
+
+    function sendPreset(type) {
+      if (type === 'unwell-biceps') {
+        appendHarryBubble("Hey Harry, today I am feeling not well but I just don't want to skip my workout. Could you suggest a shorter 30-minute bicep & arm workout?", true);
+        appendHarryBubble(
+          "Got you — let's keep intensity moderate (RPE 6/10) so you stay active without draining recovery:\n\n" +
+          "• 0–5 min: Light band curls + wrist/elbow warm-up\n" +
+          "• 5–14 min: Seated Dumbbell Curls (3 × 10–12, 60s rest)\n" +
+          "• 14–22 min: Hammer Curls (3 × 12, slow 2-sec lower)\n" +
+          "• 22–30 min: Overhead Tricep Ext. (2 × 12) + stretch\n\n" +
+          "Sip water between sets and stop if you feel dizzy."
+        , false);
+      } else {
+        appendHarryBubble("Can you suggest a low-energy 20-minute recovery session?", true);
+        appendHarryBubble(
+          "Here is a 20-min active recovery flow:\n\n" +
+          "• 0–5 min: Cat-cow & thoracic rotations\n" +
+          "• 5–12 min: Band pull-aparts + bodyweight squats (2 × 10)\n" +
+          "• 12–20 min: Deep hip flexor & hamstring stretch"
+        , false);
+      }
+    }
+
+    function handleHarrySubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('harry-input');
+      const val = input.value.trim();
+      if (!val) return;
+      appendHarryBubble(val, true);
+      input.value = '';
+      const lower = val.toLowerCase();
+      if (lower.includes('bicep') || lower.includes('arm') || lower.includes('not well') || lower.includes('unwell') || lower.includes('30')) {
+        appendHarryBubble(
+          "30-Min Low-Fatigue Bicep & Arm Plan:\n" +
+          "1. Band Warm-Up (5 min)\n" +
+          "2. Seated Dumbbell Curls: 3 × 10–12\n" +
+          "3. Hammer Curls: 3 × 12\n" +
+          "4. Rope / Overhead Tricep Ext.: 2 × 12\n" +
+          "Keep RPE around 6/10 and hydrate well!"
+        , false);
+      } else {
+        appendHarryBubble("I can tailor a 20–30 min workout or adjust your daily protein target. Try asking for a 30-min bicep workout or recovery flow!", false);
+      }
+    }
+  </script>
+
+
+</body></html>

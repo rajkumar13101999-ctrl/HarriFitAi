@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARRYFIT AI — Mobile AI Trainer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="745e29fb4b2844b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#101C2D',
+        'lime-brand': '#B9F36A',
+        'on-lime-brand': '#101C2D',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#B26A00',
+        'on-warning': '#0F0F0F',
+        'light-primary': '#101C2D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#253143',
+        'light-on-primary-container': '#D7E3FB',
+        'light-secondary': '#426900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B9F36A',
+        'light-on-secondary-container': '#101C2D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F5F7',
+        'light-on-background': '#101C2D',
+        'light-surface': '#F2F5F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBEEF0',
+        'light-surface-container': '#E5E9EB',
+        'light-surface-container-high': '#E0E3E5',
+        'light-on-surface': '#101C2D',
+        'light-on-surface-variant': '#44474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'dark-primary': '#BBC7DE',
+        'dark-on-primary': '#101C2D',
+        'dark-primary-container': '#253143',
+        'dark-on-primary-container': '#D7E3FB',
+        'dark-secondary': '#B9F36A',
+        'dark-on-secondary': '#101C2D',
+        'dark-secondary-container': '#426900',
+        'dark-on-secondary-container': '#D3FF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101C2D',
+        'dark-on-background': '#F2F5F7',
+        'dark-surface': '#101C2D',
+        'dark-surface-container-lowest': '#0B131F',
+        'dark-surface-container-low': '#182538',
+        'dark-surface-container': '#253143',
+        'dark-surface-container-high': '#313F54',
+        'dark-on-surface': '#F2F5F7',
+        'dark-on-surface-variant': '#BBC7DE',
+        'dark-outline': '#8591A7',
+        'dark-outline-variant': '#3C475A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-metric': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Mobile App Top Bar -->
+    <header class="sticky top-0 z-40 bg-navy-brand text-light-on-primary border-b border-dark-outline-variant px-md h-14 flex items-center justify-between">
+      <a href="../mobile-home/MobileHome.html" class="flex items-center gap-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-lime-brand text-on-lime-brand">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-headline text-title-lg tracking-tight text-light-on-primary" data-design-text-token="title-lg">HARRYFIT AI</span>
+      </a>
+      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-surface-container text-lime-brand font-label text-label-sm">
+        <span class="w-2 h-2 rounded-full bg-lime-brand" aria-hidden="true"></span>
+        Camera AI
+      </span>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-md py-lg pb-24 flex flex-col gap-md">
+
+      <section class="flex items-center justify-between gap-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg">AI Form Coach</h1>
+        <span class="px-sm py-xs rounded-full bg-lime-brand text-on-lime-brand font-mono text-mono-sm tabular-nums">Rep 7 / 10</span>
+      </section>
+
+      <!-- Mobile Camera Feed with Pose Overlay -->
+      <section class="bg-navy-brand text-light-on-primary rounded-xl overflow-hidden border border-dark-outline-variant">
+        <div class="relative w-full h-72 bg-dark-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA89J40LOOB2yhJV4ci0lRw81T6TZXrf7-HelZ269sOlDGKexlVETnkkIdVwcxSpRrGBY1BdVMIXJGVZ6LRV3FyrC9C-HVu1yeaan1-_d0iucQ-oxDhjz2cX9Sv9UmcOvU16BK2I0xv5ZvUDW57KcTKcoxIkc0g_IQpU-F3ok6yeyde5bvpUPQNHMLL_lAF4zLG9Bk72CwXmRWEq8CP75lF90dQpGwvUvX_LhKFOcW56LFqksRbhDcH9mM" alt="Squat form tracking" class="w-full h-full object-cover opacity-90" data-stitch-original-src="fa3ee26db1f0bf88===../../images/ai_trainer_squat.jpg">
+          <svg viewBox="0 0 400 280" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+            <line id="m-torso" x1="210" y1="70" x2="180" y2="150" stroke="#B26A00" stroke-width="4" stroke-linecap="round"></line>
+            <line x1="180" y1="150" x2="235" y2="185" stroke="#B9F36A" stroke-width="4" stroke-linecap="round"></line>
+            <line x1="235" y1="185" x2="220" y2="245" stroke="#B9F36A" stroke-width="4" stroke-linecap="round"></line>
+            <circle cx="210" cy="70" r="6" fill="#FFFFFF" stroke="#101C2D" stroke-width="2"></circle>
+            <circle id="m-hip" cx="180" cy="150" r="7" fill="#B26A00" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="235" cy="185" r="6" fill="#B9F36A" stroke="#101C2D" stroke-width="2"></circle>
+          </svg>
+          <span id="m-badge" class="absolute top-sm left-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning text-on-warning font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+            <span id="m-badge-txt">Fix Torso Lean</span>
+          </span>
+        </div>
+
+        <div class="p-md grid grid-cols-3 gap-sm text-center border-t border-dark-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-light-on-primary-container block">Knee</span>
+            <span class="font-mono text-title-lg text-lime-brand tabular-nums">92°</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-light-on-primary-container block">Torso</span>
+            <span id="m-torso-txt" class="font-mono text-title-lg text-light-on-primary tabular-nums">42°</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-light-on-primary-container block">Score</span>
+            <span id="m-score-txt" class="font-mono text-title-lg text-light-on-primary tabular-nums">74%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Correction Card -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+        <div id="m-alert-box" class="p-md rounded-md bg-light-error-container text-light-on-error-container font-body text-body-md">
+          Torso pitching forward past 45°. Lift chest and brace core before descending.
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" onclick="setMobForm(&#39;warn&#39;)" class="py-sm px-md rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Form Warning</button>
+          <button type="button" onclick="setMobForm(&#39;good&#39;)" class="py-sm px-md rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm">Form Corrected</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Mobile Bottom Tab Bar -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 left-0 right-0 z-40 bg-navy-brand text-light-on-primary border-t border-dark-outline-variant h-16 px-md grid grid-cols-4 items-center">
+      <a href="../mobile-home/MobileHome.html" class="flex flex-col items-center justify-center gap-xs text-light-on-primary-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-dashboard/MobileDashboard.html" class="flex flex-col items-center justify-center gap-xs text-light-on-primary-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+        <span class="font-label text-label-sm">Tracker</span>
+      </a>
+      <a href="MobileAITrainer.html" class="flex flex-col items-center justify-center gap-xs text-lime-brand">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">videocam</span>
+        <span class="font-label text-label-sm">AI Coach</span>
+      </a>
+      <a href="../home/GoFitProHome.html#store" class="flex flex-col items-center justify-center gap-xs text-light-on-primary-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm">Store</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function setMobForm(state) {
+      const badge = document.getElementById('m-badge');
+      const badgeTxt = document.getElementById('m-badge-txt');
+      const torso = document.getElementById('m-torso');
+      const hip = document.getElementById('m-hip');
+      const torsoTxt = document.getElementById('m-torso-txt');
+      const scoreTxt = document.getElementById('m-score-txt');
+      const alertBox = document.getElementById('m-alert-box');
+
+      if (state === 'good') {
+        badge.className = 'absolute top-sm left-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm';
+        badgeTxt.textContent = 'Form Optimal';
+        torso.setAttribute('stroke', '#B9F36A');
+        hip.setAttribute('fill', '#B9F36A');
+        torsoTxt.textContent = '56°';
+        scoreTxt.textContent = '96%';
+        scoreTxt.className = 'font-mono text-title-lg text-lime-brand tabular-nums';
+        alertBox.className = 'p-md rounded-md bg-lime-brand text-on-lime-brand font-body text-body-md';
+        alertBox.textContent = 'Spine neutral and full parallel depth achieved. Keep this tempo!';
+      } else {
+        badge.className = 'absolute top-sm left-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning text-on-warning font-label text-label-sm';
+        badgeTxt.textContent = 'Fix Torso Lean';
+        torso.setAttribute('stroke', '#B26A00');
+        hip.setAttribute('fill', '#B26A00');
+        torsoTxt.textContent = '42°';
+        scoreTxt.textContent = '74%';
+        scoreTxt.className = 'font-mono text-title-lg text-light-on-primary tabular-nums';
+        alertBox.className = 'p-md rounded-md bg-light-error-container text-light-on-error-container font-body text-body-md';
+        alertBox.textContent = 'Torso pitching forward past 45°. Lift chest and brace core before descending.';
+      }
+    }
+  </script>
+
+
+</body></html>

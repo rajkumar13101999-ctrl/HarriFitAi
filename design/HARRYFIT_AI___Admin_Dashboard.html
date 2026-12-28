@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARRYFIT AI — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="745e29fb4b2844b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#101C2D',
+        'lime-brand': '#B9F36A',
+        'on-lime-brand': '#101C2D',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#B26A00',
+        'on-warning': '#0F0F0F',
+        'light-primary': '#101C2D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#253143',
+        'light-on-primary-container': '#D7E3FB',
+        'light-secondary': '#426900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B9F36A',
+        'light-on-secondary-container': '#101C2D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F5F7',
+        'light-on-background': '#101C2D',
+        'light-surface': '#F2F5F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBEEF0',
+        'light-surface-container': '#E5E9EB',
+        'light-surface-container-high': '#E0E3E5',
+        'light-on-surface': '#101C2D',
+        'light-on-surface-variant': '#44474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'dark-primary': '#BBC7DE',
+        'dark-on-primary': '#101C2D',
+        'dark-primary-container': '#253143',
+        'dark-on-primary-container': '#D7E3FB',
+        'dark-secondary': '#B9F36A',
+        'dark-on-secondary': '#101C2D',
+        'dark-secondary-container': '#426900',
+        'dark-on-secondary-container': '#D3FF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101C2D',
+        'dark-on-background': '#F2F5F7',
+        'dark-surface': '#101C2D',
+        'dark-surface-container-lowest': '#0B131F',
+        'dark-surface-container-low': '#182538',
+        'dark-surface-container': '#253143',
+        'dark-surface-container-high': '#313F54',
+        'dark-on-surface': '#F2F5F7',
+        'dark-on-surface-variant': '#BBC7DE',
+        'dark-outline': '#8591A7',
+        'dark-outline-variant': '#3C475A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-metric': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Admin Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-navy-brand text-light-on-primary border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="../home/GoFitProHome.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-brand rounded-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-lime-brand text-on-lime-brand">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-headline text-title-lg tracking-tight text-light-on-primary" data-design-text-token="title-lg">HARRYFIT AI</span>
+          </a>
+          <span class="px-sm py-xs rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm uppercase" data-design-text-token="label-sm">Admin Only</span>
+        </div>
+
+        <nav aria-label="Admin Navigation" class="hidden md:flex items-center gap-xl">
+          <a href="#overview" class="font-label text-label-lg text-lime-brand border-b-2 border-lime-brand py-xs" data-design-text-token="label-lg">Overview</a>
+          <a href="#users" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Users</a>
+          <a href="#inventory" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Supplements</a>
+          <a href="../home/GoFitProHome.html" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Web Portal ↗</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" id="role-toggle-btn" onclick="toggleAdminLock()" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-dark-surface-container text-light-on-primary border border-dark-outline-variant font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lime-brand text-body-lg" aria-hidden="true">admin_panel_settings</span>
+            <span id="role-toggle-label">Admin: Verified</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Non-Admin Access Denied State (Hidden by default when Admin Verified) -->
+    <section id="admin-locked-view" class="hidden flex-1 max-w-2xl w-full mx-auto px-lg py-2xl flex flex-col items-center justify-center text-center gap-lg">
+      <div class="w-16 h-16 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+      </div>
+      <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Admin Access Required</h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+        This HARRYFIT AI control panel is restricted to authorized administrators. Standard member and trainer accounts cannot view user records, revenue, or inventory controls.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-md">
+        <button type="button" onclick="toggleAdminLock()" class="px-lg py-md rounded-full bg-lime-brand text-on-lime-brand font-label text-label-lg hover:opacity-90">
+          Switch to Admin Session
+        </button>
+        <a href="../home/GoFitProHome.html" class="px-lg py-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+          Return to Member Portal
+        </a>
+      </div>
+    </section>
+
+    <!-- Main Admin Console -->
+    <main id="admin-main-view" class="flex-1 max-w-7xl w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- Page Header -->
+      <section id="overview" class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Admin Control Center</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Signed in as harry.admin@harryfit.ai · Role-based access enforced</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            Razorpay &amp; AI Nodes Online
+          </span>
+        </div>
+      </section>
+
+      <!-- 4 Admin KPI Cards -->
+      <section aria-label="Platform KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface-variant">Active Members</span>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">group</span>
+          </header>
+          <span class="font-mono text-mono-metric text-light-on-surface tabular-nums">12,480</span>
+          <span class="font-label text-label-sm text-light-secondary tabular-nums">+8.4% this month</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface-variant">Store Revenue (MTD)</span>
+            <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">payments</span>
+          </header>
+          <span class="font-mono text-mono-metric text-light-on-surface tabular-nums">₹18.4L</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1,142 Razorpay orders</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface-variant">AI Camera Sessions</span>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">videocam</span>
+          </header>
+          <span class="font-mono text-mono-metric text-light-on-surface tabular-nums">3,920</span>
+          <span class="font-label text-label-sm text-light-secondary tabular-nums">94.2% form accuracy</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-navy-brand text-light-on-primary rounded-lg p-lg flex flex-col justify-between gap-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-primary-container">Ask Harry Chats</span>
+            <span class="material-symbols-outlined text-lime-brand" aria-hidden="true">smart_toy</span>
+          </header>
+          <span class="font-mono text-mono-metric text-light-on-primary tabular-nums">1,640</span>
+          <span class="font-label text-label-sm text-lime-brand tabular-nums">Top query: 30-min workouts</span>
+        </article>
+      </section>
+
+      <!-- User & Role Management + AI System Health -->
+      <section id="users" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+        <!-- User & Role Table -->
+        <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+          <header class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">User &amp; Role Management</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Filter accounts by access role.</p>
+            </div>
+            <div class="inline-flex rounded-full bg-light-surface-container-low p-xs border border-light-outline-variant" role="group" aria-label="Filter users by role">
+              <button type="button" onclick="filterRole(&#39;all&#39;, this)" class="role-filter px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm">All</button>
+              <button type="button" onclick="filterRole(&#39;admin&#39;, this)" class="role-filter px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Admin</button>
+              <button type="button" onclick="filterRole(&#39;member&#39;, this)" class="role-filter px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Member</button>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-sm uppercase">
+                  <th class="py-sm pr-md">User</th>
+                  <th class="py-sm pr-md">Role</th>
+                  <th class="py-sm pr-md">Platform</th>
+                  <th class="py-sm text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container-low font-body text-body-md">
+                <tr class="user-row" data-role="admin">
+                  <td class="py-md pr-md">
+                    <span class="font-label text-label-lg text-light-on-surface block">Harry Sharma</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">harry.admin@harryfit.ai</span>
+                  </td>
+                  <td class="py-md pr-md"><span class="px-sm py-xs rounded-full bg-navy-brand text-lime-brand font-label text-label-sm">Admin</span></td>
+                  <td class="py-md pr-md text-light-on-surface-variant">Web + Mobile</td>
+                  <td class="py-md text-right"><span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm">Active</span></td>
+                </tr>
+                <tr class="user-row" data-role="member">
+                  <td class="py-md pr-md">
+                    <span class="font-label text-label-lg text-light-on-surface block">Aarav Mehta</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">aarav.m@gmail.com</span>
+                  </td>
+                  <td class="py-md pr-md"><span class="px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Member</span></td>
+                  <td class="py-md pr-md text-light-on-surface-variant">Mobile App</td>
+                  <td class="py-md text-right"><span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm">Active</span></td>
+                </tr>
+                <tr class="user-row" data-role="member">
+                  <td class="py-md pr-md">
+                    <span class="font-label text-label-lg text-light-on-surface block">Priya Nair</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">priya.nair@outlook.com</span>
+                  </td>
+                  <td class="py-md pr-md"><span class="px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Member</span></td>
+                  <td class="py-md pr-md text-light-on-surface-variant">Web Portal</td>
+                  <td class="py-md text-right"><span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm">Active</span></td>
+                </tr>
+                <tr class="user-row" data-role="admin">
+                  <td class="py-md pr-md">
+                    <span class="font-label text-label-lg text-light-on-surface block">Rohan Kapoor</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">ops.rohan@harryfit.ai</span>
+                  </td>
+                  <td class="py-md pr-md"><span class="px-sm py-xs rounded-full bg-navy-brand text-lime-brand font-label text-label-sm">Admin</span></td>
+                  <td class="py-md pr-md text-light-on-surface-variant">Web Portal</td>
+                  <td class="py-md text-right"><span class="px-sm py-xs rounded-full bg-warning text-on-warning font-label text-label-sm">2FA Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Supplement Store Inventory Summary -->
+        <article id="inventory" class="lg:col-span-4 bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+          <header class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Supplement Inventory</h2>
+            <span class="font-mono text-mono-sm text-light-secondary">6 SKUs</span>
+          </header>
+          <div class="divide-y divide-light-surface-container-low font-body text-body-md">
+            <div class="py-sm flex items-center justify-between">
+              <span class="text-light-on-surface">Whey Protein Isolate</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">142 in stock</span>
+            </div>
+            <div class="py-sm flex items-center justify-between">
+              <span class="text-light-on-surface">Plant Protein Blend</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">96 in stock</span>
+            </div>
+            <div class="py-sm flex items-center justify-between">
+              <span class="text-light-on-surface">Micronized Creatine</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">210 in stock</span>
+            </div>
+            <div class="py-sm flex items-center justify-between">
+              <span class="text-light-on-surface">Daily Multivitamins</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">64 in stock</span>
+            </div>
+            <div class="py-sm flex items-center justify-between">
+              <span class="text-light-on-surface">20g Protein Bars</span>
+              <span class="px-sm py-xs rounded-full bg-warning text-on-warning font-mono text-mono-sm tabular-nums">18 low stock</span>
+            </div>
+            <div class="py-sm flex items-center justify-between">
+              <span class="text-light-on-surface">Clean Mass Gainer</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">52 in stock</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-navy-brand text-light-on-primary-container border-t border-dark-outline-variant mt-xl">
+      <div class="max-w-7xl mx-auto px-lg py-lg flex flex-wrap items-center justify-between gap-md">
+        <span class="font-body text-body-md" data-design-text-token="body-md">HARRYFIT AI · Admin Control Center</span>
+        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Role-Based Access Control · Encrypted</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let isAdmin = true;
+
+    function toggleAdminLock() {
+      isAdmin = !isAdmin;
+      const mainView = document.getElementById('admin-main-view');
+      const lockedView = document.getElementById('admin-locked-view');
+      const label = document.getElementById('role-toggle-label');
+      if (isAdmin) {
+        mainView.classList.remove('hidden');
+        lockedView.classList.add('hidden');
+        label.textContent = 'Admin: Verified';
+      } else {
+        mainView.classList.add('hidden');
+        lockedView.classList.remove('hidden');
+        label.textContent = 'Role: Member (Locked)';
+      }
+    }
+
+    function filterRole(role, btn) {
+      document.querySelectorAll('.role-filter').forEach(b => {
+        b.className = 'role-filter px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'role-filter px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm';
+      document.querySelectorAll('.user-row').forEach(row => {
+        if (role === 'all' || row.dataset.role === role) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARRYFIT AI — Protein Calculator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="745e29fb4b2844b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#101C2D',
+        'lime-brand': '#B9F36A',
+        'on-lime-brand': '#101C2D',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#B26A00',
+        'on-warning': '#0F0F0F',
+        'light-primary': '#101C2D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#253143',
+        'light-on-primary-container': '#D7E3FB',
+        'light-secondary': '#426900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B9F36A',
+        'light-on-secondary-container': '#101C2D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F5F7',
+        'light-on-background': '#101C2D',
+        'light-surface': '#F2F5F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBEEF0',
+        'light-surface-container': '#E5E9EB',
+        'light-surface-container-high': '#E0E3E5',
+        'light-on-surface': '#101C2D',
+        'light-on-surface-variant': '#44474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'dark-primary': '#BBC7DE',
+        'dark-on-primary': '#101C2D',
+        'dark-primary-container': '#253143',
+        'dark-on-primary-container': '#D7E3FB',
+        'dark-secondary': '#B9F36A',
+        'dark-on-secondary': '#101C2D',
+        'dark-secondary-container': '#426900',
+        'dark-on-secondary-container': '#D3FF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101C2D',
+        'dark-on-background': '#F2F5F7',
+        'dark-surface': '#101C2D',
+        'dark-surface-container-lowest': '#0B131F',
+        'dark-surface-container-low': '#182538',
+        'dark-surface-container': '#253143',
+        'dark-surface-container-high': '#313F54',
+        'dark-on-surface': '#F2F5F7',
+        'dark-on-surface-variant': '#BBC7DE',
+        'dark-outline': '#8591A7',
+        'dark-outline-variant': '#3C475A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-metric': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Navigation Shell (exact parity with Home) -->
+    <header class="sticky top-0 z-40 bg-navy-brand text-light-on-primary border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="../home/GoFitProHome.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-brand rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-lime-brand text-on-lime-brand">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight text-light-on-primary" data-design-text-token="title-lg">HARRYFIT AI</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="../home/GoFitProHome.html" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Home</a>
+          <a href="../dashboard/FitnessDashboard.html" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Dashboard</a>
+          <a href="ProteinCalculator.html" class="font-label text-label-lg text-lime-brand border-b-2 border-lime-brand py-xs" data-design-text-token="label-lg">Nutrition</a>
+          <a href="../dashboard/FitnessDashboard.html#workout-routine" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Workouts</a>
+          <a href="../home/GoFitProHome.html#store" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Store</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <a href="../home/GoFitProHome.html#login-modal" class="inline-flex items-center justify-center px-md py-sm rounded-full bg-dark-surface-container text-light-on-primary border border-dark-outline-variant font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-wrap items-end justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Daily Protein Calculator</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            Calculate your exact daily protein requirement in grams based on your body metrics, training volume, and fitness goal.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-light-secondary text-body-lg" aria-hidden="true">science</span>
+          Evidence-based g/kg formula
+        </span>
+      </section>
+
+      <!-- Main Calculator Split -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+        <!-- Left: Inputs Form -->
+        <form onsubmit="computeProtein(event)" class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg p-xl border border-light-outline-variant flex flex-col justify-between gap-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+
+            <!-- Age -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Age (years)</span>
+              <input id="pc-age" type="number" value="26" min="14" max="90" oninput="computeProtein()" class="w-full px-md py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-body-lg focus:border-light-primary focus:ring-2 focus:ring-lime-brand focus:outline-none">
+            </label>
+
+            <!-- Gender -->
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Gender</span>
+              <div class="grid grid-cols-2 gap-sm">
+                <button type="button" id="g-male" onclick="setGender(&#39;male&#39;)" class="py-sm px-md rounded-md bg-navy-brand text-light-on-primary font-label text-label-lg border border-navy-brand transition-colors duration-state-change">Male</button>
+                <button type="button" id="g-female" onclick="setGender(&#39;female&#39;)" class="py-sm px-md rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">Female</button>
+              </div>
+            </div>
+
+            <!-- Weight -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Weight (kg)</span>
+              <input id="pc-weight" type="number" value="70" min="35" max="200" oninput="computeProtein()" class="w-full px-md py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-body-lg focus:border-light-primary focus:ring-2 focus:ring-lime-brand focus:outline-none">
+            </label>
+
+            <!-- Height -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Height (cm)</span>
+              <input id="pc-height" type="number" value="175" min="120" max="230" oninput="computeProtein()" class="w-full px-md py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-body-lg focus:border-light-primary focus:ring-2 focus:ring-lime-brand focus:outline-none">
+            </label>
+
+          </div>
+
+          <!-- Fitness Goal Selector -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fitness Goal</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+              <button type="button" id="goal-gain" onclick="setGoal(&#39;gain&#39;)" class="p-md rounded-md bg-navy-brand text-light-on-primary border border-navy-brand text-left flex flex-col gap-xs transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Muscle Gain</span>
+                <span class="font-mono text-mono-sm text-lime-brand">1.6 – 2.2 g/kg</span>
+              </button>
+              <button type="button" id="goal-loss" onclick="setGoal(&#39;loss&#39;)" class="p-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-xs transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Weight Loss</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">1.4 – 1.8 g/kg</span>
+              </button>
+              <button type="button" id="goal-maintain" onclick="setGoal(&#39;maintain&#39;)" class="p-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-xs transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Maintenance</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">1.0 – 1.4 g/kg</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity Level -->
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Activity Level</span>
+            <select id="pc-activity" onchange="computeProtein()" class="w-full px-md py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-lime-brand focus:outline-none">
+              <option value="sedentary">Sedentary (Desk job, little exercise)</option>
+              <option value="light">Lightly Active (1–2 workouts / week)</option>
+              <option value="moderate">Moderate (3–4 workouts / week)</option>
+              <option value="active" selected>Active (5–6 workouts / week)</option>
+              <option value="athlete">Athlete (Daily intense training)</option>
+            </select>
+          </label>
+
+          <div class="pt-xs">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-lime-brand text-on-lime-brand font-label text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calculate</span>
+              <span data-design-text-token="label-lg">Recalculate Daily Target</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: Live Result Panel -->
+        <aside class="lg:col-span-5 bg-navy-brand text-light-on-primary rounded-lg p-xl flex flex-col justify-between gap-lg">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-lime-brand uppercase" data-design-text-token="label-sm">Your Daily Protein Target</span>
+              <span id="pc-goal-pill" class="px-sm py-xs rounded-full bg-dark-surface-container text-light-on-primary font-label text-label-sm border border-dark-outline-variant">Muscle Gain</span>
+            </div>
+
+            <div class="flex items-baseline gap-sm">
+              <span id="pc-range" class="font-display text-display-lg-mobile lg:text-headline-lg text-light-on-primary tabular-nums" data-design-text-token="headline-lg">112 – 154 g</span>
+              <span class="font-body text-body-md text-light-on-primary-container">/ day</span>
+            </div>
+
+            <p id="pc-summary" class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+              Optimal daily midpoint: <strong class="text-lime-brand">140 g protein</strong> across 5 balanced meals (~28 g per meal).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md py-md border-y border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Per-Meal Target</span>
+              <span id="pc-per-meal" class="font-mono text-mono-metric text-lime-brand tabular-nums">28 g</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Daily Calorie Est.</span>
+              <span id="pc-calories" class="font-mono text-mono-metric text-light-on-primary tabular-nums">2,450</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Protein Ratio</span>
+              <span id="pc-ratio" class="font-mono text-title-lg text-light-on-primary tabular-nums">1.6–2.2 g/kg</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Body Mass Index</span>
+              <span id="pc-bmi" class="font-mono text-title-lg text-light-on-primary tabular-nums">22.9</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <a href="../dashboard/FitnessDashboard.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-lime-brand text-on-lime-brand font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span>Apply Target to Dashboard</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../home/GoFitProHome.html#store" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded-full bg-dark-surface-container text-light-on-primary border border-dark-outline-variant font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span>Browse Protein Supplements</span>
+            </a>
+          </div>
+        </aside>
+
+      </section>
+
+      <!-- Meal Distribution & Reference Guide -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+        <!-- 5-Meal Distribution Breakdown -->
+        <article class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md h-full">
+          <header class="flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Suggested Daily Meal Split</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">How your target distributes across 5 meals.</p>
+            </div>
+            <div class="inline-flex rounded-full bg-light-surface-container-low p-xs border border-light-outline-variant">
+              <button type="button" id="split-nonveg" onclick="setSplitDiet(&#39;nonveg&#39;)" class="px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm">Non-Veg</button>
+              <button type="button" id="split-veg" onclick="setSplitDiet(&#39;veg&#39;)" class="px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Vegetarian</button>
+            </div>
+          </header>
+
+          <div class="divide-y divide-light-surface-container-low">
+            <div class="py-sm flex items-center justify-between gap-md">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">7:30 AM · Breakfast</span>
+                <p class="font-body text-body-md text-light-on-surface split-food" data-nonveg="3 whole eggs + 250 ml milk" data-veg="Oats + 300 ml milk + almonds">3 whole eggs + 250 ml milk</p>
+              </div>
+              <span class="font-mono text-title-lg text-light-secondary tabular-nums split-g" data-pct="0.18">25 g</span>
+            </div>
+            <div class="py-sm flex items-center justify-between gap-md">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">10:30 AM · Snack</span>
+                <p class="font-body text-body-md text-light-on-surface split-food" data-nonveg="Greek yogurt + chia seeds" data-veg="Greek yogurt + chia seeds">Greek yogurt + chia seeds</p>
+              </div>
+              <span class="font-mono text-title-lg text-light-secondary tabular-nums split-g" data-pct="0.12">17 g</span>
+            </div>
+            <div class="py-sm flex items-center justify-between gap-md">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">1:00 PM · Lunch</span>
+                <p class="font-body text-body-md text-light-on-surface split-food" data-nonveg="150 g grilled chicken + rice" data-veg="150 g grilled paneer + quinoa">150 g grilled chicken + rice</p>
+              </div>
+              <span class="font-mono text-title-lg text-light-secondary tabular-nums split-g" data-pct="0.28">39 g</span>
+            </div>
+            <div class="py-sm flex items-center justify-between gap-md">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">4:30 PM · Post-Workout</span>
+                <p class="font-body text-body-md text-light-on-surface split-food" data-nonveg="1 scoop Whey Protein Isolate" data-veg="1 scoop Plant / Whey Isolate">1 scoop Whey Protein Isolate</p>
+              </div>
+              <span class="font-mono text-title-lg text-light-secondary tabular-nums split-g" data-pct="0.22">31 g</span>
+            </div>
+            <div class="py-sm flex items-center justify-between gap-md">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">8:00 PM · Dinner</span>
+                <p class="font-body text-body-md text-light-on-surface split-food" data-nonveg="Dal + 100 g paneer bhurji" data-veg="Dal + 100 g paneer bhurji">Dal + 100 g paneer bhurji</p>
+              </div>
+              <span class="font-mono text-title-lg text-light-secondary tabular-nums split-g" data-pct="0.20">28 g</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- g/kg Reference & Supplement Card -->
+        <div class="lg:col-span-5 flex flex-col gap-lg">
+          <article class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Protein Multiplier Guide</h3>
+            <div class="flex items-center justify-between py-xs border-b border-light-surface-container-low font-body text-body-md">
+              <span class="text-light-on-surface-variant">Sedentary Baseline</span>
+              <span class="font-mono text-mono-sm text-light-on-surface">0.83 – 1.0 g/kg</span>
+            </div>
+            <div class="flex items-center justify-between py-xs border-b border-light-surface-container-low font-body text-body-md">
+              <span class="text-light-on-surface-variant">Weight Loss (Lean Retain)</span>
+              <span class="font-mono text-mono-sm text-light-on-surface">1.4 – 1.8 g/kg</span>
+            </div>
+            <div class="flex items-center justify-between py-xs font-body text-body-md">
+              <span class="text-light-on-surface-variant">Muscle Gain / Hypertrophy</span>
+              <span class="font-mono text-mono-sm text-light-secondary">1.6 – 2.2 g/kg</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYZVaQqrPIQ0_dZu9TL1mFSa8TMzy7WJ4pXkQ8uX5cblIEgoGVjxc_q0L2-K2EJsEUvs7RJ82OVnWcNevhMF8cbBVkKI1V1BODE1lmUnSiRRfXVvjUxIp1k4hPmdqTirNKY6qFhsQNlxtgB_7KPrl6Px2WOWWsCJhtZQztHAwNZBqg0ZfGTr4ToPj4Dh9RrqCeMFFtb5Q4LQEoLcaOa6F8gy_YpE4ahlXH3WyYg468K41SfVeHPPrf" alt="Whey Protein Isolate" class="w-16 h-16 rounded-md object-cover bg-light-surface-container-low shrink-0" data-stitch-original-src="3402fb94a2dfc360===../../images/supplement_whey.jpg">
+              <div>
+                <span class="font-label text-label-sm text-light-secondary uppercase">Close the gap</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Whey Isolate · 27 g</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">₹2,499 · Lab Verified</p>
+              </div>
+            </div>
+            <a href="../home/GoFitProHome.html#store" class="px-md py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container shrink-0">Buy Now</a>
+          </article>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-navy-brand text-light-on-primary-container border-t border-dark-outline-variant mt-xl">
+      <div class="max-w-7xl mx-auto px-lg py-lg flex flex-wrap items-center justify-between gap-md">
+        <span class="font-body text-body-md" data-design-text-token="body-md">HARRYFIT AI · Your Personal AI Fitness Coach</span>
+        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Secured by Razorpay UPI · Cards · Net Banking</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let currentGender = 'male';
+    let currentGoal = 'gain';
+
+    function setGender(g) {
+      currentGender = g;
+      const mBtn = document.getElementById('g-male');
+      const fBtn = document.getElementById('g-female');
+      if (g === 'male') {
+        mBtn.className = 'py-sm px-md rounded-md bg-navy-brand text-light-on-primary font-label text-label-lg border border-navy-brand transition-colors duration-state-change';
+        fBtn.className = 'py-sm px-md rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change';
+      } else {
+        fBtn.className = 'py-sm px-md rounded-md bg-navy-brand text-light-on-primary font-label text-label-lg border border-navy-brand transition-colors duration-state-change';
+        mBtn.className = 'py-sm px-md rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change';
+      }
+      computeProtein();
+    }
+
+    function setGoal(goal) {
+      currentGoal = goal;
+      ['gain', 'loss', 'maintain'].forEach(id => {
+        const el = document.getElementById('goal-' + id);
+        if (id === goal) {
+          el.className = 'p-md rounded-md bg-navy-brand text-light-on-primary border border-navy-brand text-left flex flex-col gap-xs transition-colors duration-state-change';
+          el.querySelector('span:last-child').className = 'font-mono text-mono-sm text-lime-brand';
+        } else {
+          el.className = 'p-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-xs transition-colors duration-state-change';
+          el.querySelector('span:last-child').className = 'font-mono text-mono-sm text-light-on-surface-variant';
+        }
+      });
+      computeProtein();
+    }
+
+    function computeProtein(e) {
+      if (e) e.preventDefault();
+      const age = parseFloat(document.getElementById('pc-age').value) || 26;
+      const weight = parseFloat(document.getElementById('pc-weight').value) || 70;
+      const height = parseFloat(document.getElementById('pc-height').value) || 175;
+      const activity = document.getElementById('pc-activity').value;
+
+      let lowF = 1.6, highF = 2.2, goalName = 'Muscle Gain', calOffset = 300;
+      if (currentGoal === 'loss') {
+        lowF = 1.4; highF = 1.8; goalName = 'Weight Loss'; calOffset = -400;
+      } else if (currentGoal === 'maintain') {
+        lowF = 1.0; highF = 1.4; goalName = 'Maintenance'; calOffset = 0;
+      }
+
+      if (activity === 'sedentary') { lowF = Math.max(0.83, lowF - 0.4); highF = Math.max(1.0, highF - 0.4); }
+      else if (activity === 'light') { lowF = Math.max(0.9, lowF - 0.2); highF = Math.max(1.2, highF - 0.2); }
+      else if (activity === 'athlete') { lowF += 0.1; highF += 0.1; }
+
+      const lowG = Math.round(weight * lowF);
+      const highG = Math.round(weight * highF);
+      const midG = Math.round((lowG + highG) / 2);
+      const perMeal = Math.round(midG / 5);
+
+      // Mifflin-St Jeor BMR
+      const bmr = (10 * weight) + (6.25 * height) - (5 * age) + (currentGender === 'male' ? 5 : -161);
+      const actMult = { sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, athlete: 1.9 }[activity] || 1.55;
+      const tdee = Math.round(bmr * actMult + calOffset);
+      const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
+
+      document.getElementById('pc-goal-pill').textContent = goalName;
+      document.getElementById('pc-range').textContent = `${lowG} – ${highG} g`;
+      document.getElementById('pc-summary').innerHTML = `Optimal daily midpoint: <strong class="text-lime-brand">${midG} g protein</strong> across 5 balanced meals (~${perMeal} g per meal).`;
+      document.getElementById('pc-per-meal').textContent = `${perMeal} g`;
+      document.getElementById('pc-calories').textContent = tdee.toLocaleString();
+      document.getElementById('pc-ratio').textContent = `${lowF.toFixed(1)}–${highF.toFixed(1)} g/kg`;
+      document.getElementById('pc-bmi').textContent = bmi;
+
+      document.querySelectorAll('.split-g').forEach(el => {
+        const pct = parseFloat(el.dataset.pct);
+        el.textContent = Math.round(midG * pct) + ' g';
+      });
+    }
+
+    function setSplitDiet(mode) {
+      const nv = document.getElementById('split-nonveg');
+      const v = document.getElementById('split-veg');
+      if (mode === 'veg') {
+        v.className = 'px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm';
+        nv.className = 'px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm';
+      } else {
+        nv.className = 'px-md py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm';
+        v.className = 'px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-sm';
+      }
+      document.querySelectorAll('.split-food').forEach(el => {
+        el.textContent = mode === 'veg' ? el.dataset.veg : el.dataset.nonveg;
+      });
+    }
+  </script>
+
+  <!-- Floating Ask Harry AI Coach Chatbot -->
+  <button type="button" id="harry-fab" onclick="toggleHarryChat()" aria-label="Open Harry AI Fitness Coach chat" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-sm px-lg py-md rounded-full bg-navy-brand text-light-on-primary border border-dark-outline-variant shadow-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-brand">
+    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-lime-brand text-on-lime-brand">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">smart_toy</span>
+    </span>
+    <span class="font-label text-label-lg" data-design-text-token="label-lg">Ask Harry</span>
+  </button>
+
+  <aside id="harry-chatbot" aria-label="HARRYFIT AI Coach Chat" class="hidden fixed bottom-24 right-6 z-50 w-96 max-w-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-xl flex flex-col overflow-hidden">
+    <header class="bg-navy-brand text-light-on-primary px-lg py-md flex items-center justify-between border-b border-dark-outline-variant">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-lime-brand text-on-lime-brand">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-label-lg text-light-on-primary">Harry · AI Fitness Coach</h2>
+          <span class="font-label text-label-sm text-lime-brand flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-lime-brand inline-block" aria-hidden="true"></span>
+            Online · Adaptive Workouts
+          </span>
+        </div>
+      </div>
+      <button type="button" onclick="toggleHarryChat()" aria-label="Close chat" class="w-8 h-8 rounded-full hover:bg-dark-surface-container flex items-center justify-center text-light-on-primary">
+        <span class="material-symbols-outlined text-title-lg">close</span>
+      </button>
+    </header>
+
+    <div id="harry-messages" class="p-md flex flex-col gap-md bg-light-surface">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md font-body text-body-md text-light-on-surface">
+        Hey! I&#39;m Harry, your personal AI Fitness Coach. Not feeling 100% today or short on time? Tap a prompt below or ask me for a custom workout.
+      </div>
+      <div class="flex flex-wrap gap-xs">
+        <button type="button" onclick="sendPreset(&#39;unwell-biceps&#39;)" class="text-left px-md py-xs rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+          Feeling unwell · 30-min Bicep/Arm workout
+        </button>
+        <button type="button" onclick="sendPreset(&#39;mobility&#39;)" class="text-left px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+          Low-energy 20-min recovery
+        </button>
+      </div>
+    </div>
+
+    <form onsubmit="handleHarrySubmit(event)" class="p-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center gap-sm">
+      <input id="harry-input" type="text" placeholder="Ask Harry for a 30-min workout..." class="flex-1 px-md py-sm rounded-full bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-lime-brand focus:outline-none">
+      <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy-brand text-lime-brand hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-lg">send</span>
+      </button>
+    </form>
+  </aside>
+
+  <script>
+    function toggleHarryChat() {
+      document.getElementById('harry-chatbot').classList.toggle('hidden');
+    }
+
+    function appendHarryBubble(text, isUser) {
+      const box = document.getElementById('harry-messages');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'self-end max-w-[85%] bg-navy-brand text-light-on-primary rounded-md p-md font-body text-body-md'
+        : 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md font-body text-body-md text-light-on-surface whitespace-pre-line';
+      div.textContent = text;
+      box.appendChild(div);
+    }
+
+    function sendPreset(type) {
+      if (type === 'unwell-biceps') {
+        appendHarryBubble("Hey Harry, today I am feeling not well but I just don't want to skip my workout. Could you suggest a shorter 30-minute bicep & arm workout?", true);
+        appendHarryBubble(
+          "Got you — let's keep intensity moderate (RPE 6/10) so you stay active without draining recovery:\n\n" +
+          "• 0–5 min: Light band curls + wrist/elbow warm-up\n" +
+          "• 5–14 min: Seated Dumbbell Curls (3 × 10–12, 60s rest)\n" +
+          "• 14–22 min: Hammer Curls (3 × 12, slow 2-sec lower)\n" +
+          "• 22–30 min: Overhead Tricep Ext. (2 × 12) + stretch\n\n" +
+          "Sip water between sets and stop if you feel dizzy."
+        , false);
+      } else {
+        appendHarryBubble("Can you suggest a low-energy 20-minute recovery session?", true);
+        appendHarryBubble(
+          "Here is a 20-min active recovery flow:\n\n" +
+          "• 0–5 min: Cat-cow & thoracic rotations\n" +
+          "• 5–12 min: Band pull-aparts + bodyweight squats (2 × 10)\n" +
+          "• 12–20 min: Deep hip flexor & hamstring stretch"
+        , false);
+      }
+    }
+
+    function handleHarrySubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('harry-input');
+      const val = input.value.trim();
+      if (!val) return;
+      appendHarryBubble(val, true);
+      input.value = '';
+      const lower = val.toLowerCase();
+      if (lower.includes('bicep') || lower.includes('arm') || lower.includes('not well') || lower.includes('unwell') || lower.includes('30')) {
+        appendHarryBubble(
+          "30-Min Low-Fatigue Bicep & Arm Plan:\n" +
+          "1. Band Warm-Up (5 min)\n" +
+          "2. Seated Dumbbell Curls: 3 × 10–12\n" +
+          "3. Hammer Curls: 3 × 12\n" +
+          "4. Rope / Overhead Tricep Ext.: 2 × 12\n" +
+          "Keep RPE around 6/10 and hydrate well!"
+        , false);
+      } else {
+        appendHarryBubble("I can tailor a 20–30 min workout or adjust your daily protein target. Try asking for a 30-min bicep workout or recovery flow!", false);
+      }
+    }
+  </script>
+
+
+</body></html>

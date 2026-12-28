@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARRYFIT AI — AI Camera Trainer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="745e29fb4b2844b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#101C2D',
+        'lime-brand': '#B9F36A',
+        'on-lime-brand': '#101C2D',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#B26A00',
+        'on-warning': '#0F0F0F',
+        'light-primary': '#101C2D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#253143',
+        'light-on-primary-container': '#D7E3FB',
+        'light-secondary': '#426900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B9F36A',
+        'light-on-secondary-container': '#101C2D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F5F7',
+        'light-on-background': '#101C2D',
+        'light-surface': '#F2F5F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBEEF0',
+        'light-surface-container': '#E5E9EB',
+        'light-surface-container-high': '#E0E3E5',
+        'light-on-surface': '#101C2D',
+        'light-on-surface-variant': '#44474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'dark-primary': '#BBC7DE',
+        'dark-on-primary': '#101C2D',
+        'dark-primary-container': '#253143',
+        'dark-on-primary-container': '#D7E3FB',
+        'dark-secondary': '#B9F36A',
+        'dark-on-secondary': '#101C2D',
+        'dark-secondary-container': '#426900',
+        'dark-on-secondary-container': '#D3FF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101C2D',
+        'dark-on-background': '#F2F5F7',
+        'dark-surface': '#101C2D',
+        'dark-surface-container-lowest': '#0B131F',
+        'dark-surface-container-low': '#182538',
+        'dark-surface-container': '#253143',
+        'dark-surface-container-high': '#313F54',
+        'dark-on-surface': '#F2F5F7',
+        'dark-on-surface-variant': '#BBC7DE',
+        'dark-outline': '#8591A7',
+        'dark-outline-variant': '#3C475A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-metric': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-navy-brand text-light-on-primary border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="../home/GoFitProHome.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-brand rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-lime-brand text-on-lime-brand">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight text-light-on-primary" data-design-text-token="title-lg">HARRYFIT AI</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="../home/GoFitProHome.html" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Home</a>
+          <a href="../dashboard/FitnessDashboard.html" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Dashboard</a>
+          <a href="../protein-calculator/ProteinCalculator.html" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Nutrition</a>
+          <a href="AITrainer.html" class="font-label text-label-lg text-lime-brand border-b-2 border-lime-brand py-xs" data-design-text-token="label-lg">Workouts</a>
+          <a href="../home/GoFitProHome.html#store" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change py-xs" data-design-text-token="label-lg">Store</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <a href="../home/GoFitProHome.html#login-modal" class="inline-flex items-center justify-center px-md py-sm rounded-full bg-dark-surface-container text-light-on-primary border border-dark-outline-variant font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- Page Header & Exercise Selector -->
+      <section class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">AI Form Coach</h1>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm">
+              <!-- COMPONENT: badge-dot -->
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-lime-brand"></span>
+              <span id="cam-status-text" data-design-text-token="label-sm">Camera AI Ready</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Real-time pose tracking observes your form through your camera and coaches instant posture corrections.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" onclick="selectExercise(&#39;squat&#39;)" id="ex-squat" class="px-md py-sm rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Barbell Squat</button>
+          <button type="button" onclick="selectExercise(&#39;pushup&#39;)" id="ex-pushup" class="px-md py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">Push-Up</button>
+          <button type="button" onclick="selectExercise(&#39;deadlift&#39;)" id="ex-deadlift" class="px-md py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">Deadlift</button>
+          <button type="button" onclick="toggleCamera()" id="btn-camera" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-lime-brand text-on-lime-brand font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+            <span id="btn-camera-label">Start Live Camera</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Main AI Trainer Workspace -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+        <!-- Left: Camera & Pose Estimation Feed -->
+        <div class="lg:col-span-8 bg-navy-brand text-light-on-primary rounded-lg overflow-hidden border border-dark-outline-variant flex flex-col justify-between">
+
+          <!-- Camera Frame -->
+          <div class="relative w-full h-96 lg:h-[480px] bg-dark-surface-container-lowest overflow-hidden">
+            <img id="trainer-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA89J40LOOB2yhJV4ci0lRw81T6TZXrf7-HelZ269sOlDGKexlVETnkkIdVwcxSpRrGBY1BdVMIXJGVZ6LRV3FyrC9C-HVu1yeaan1-_d0iucQ-oxDhjz2cX9Sv9UmcOvU16BK2I0xv5ZvUDW57KcTKcoxIkc0g_IQpU-F3ok6yeyde5bvpUPQNHMLL_lAF4zLG9Bk72CwXmRWEq8CP75lF90dQpGwvUvX_LhKFOcW56LFqksRbhDcH9mM" alt="Athlete performing squat under AI camera pose tracking" class="w-full h-full object-cover opacity-90" data-stitch-original-src="fa3ee26db1f0bf88===../../images/ai_trainer_squat.jpg">
+            <video id="trainer-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+
+            <!-- Pose Estimation Skeletal SVG Overlay -->
+            <svg viewBox="0 0 800 480" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+              <!-- Spine / Torso line (switches color on form state) -->
+              <line id="skel-torso" x1="415" y1="125" x2="365" y2="255" stroke="#B26A00" stroke-width="5" stroke-linecap="round"></line>
+              <!-- Thigh line -->
+              <line id="skel-thigh" x1="365" y1="255" x2="455" y2="305" stroke="#B9F36A" stroke-width="5" stroke-linecap="round"></line>
+              <!-- Shin line -->
+              <line id="skel-shin" x1="455" y1="305" x2="435" y2="410" stroke="#B9F36A" stroke-width="5" stroke-linecap="round"></line>
+              <!-- Arm line -->
+              <line x1="415" y1="125" x2="445" y2="185" stroke="#B9F36A" stroke-width="4" stroke-linecap="round"></line>
+
+              <!-- Keypoint Joints -->
+              <circle cx="415" cy="125" r="8" fill="#FFFFFF" stroke="#101C2D" stroke-width="3"></circle>
+              <circle id="joint-hip" cx="365" cy="255" r="9" fill="#B26A00" stroke="#FFFFFF" stroke-width="3"></circle>
+              <circle cx="455" cy="305" r="8" fill="#B9F36A" stroke="#101C2D" stroke-width="3"></circle>
+              <circle cx="435" cy="410" r="7" fill="#B9F36A" stroke="#101C2D" stroke-width="3"></circle>
+
+              <!-- Angle callout pill -->
+              <rect id="angle-box" x="255" y="230" width="96" height="30" rx="15" fill="#101C2D" fill-opacity="0.88" stroke="#B26A00" stroke-width="2"></rect>
+              <text id="angle-text" x="303" y="250" text-anchor="middle" fill="#FFFFFF" font-family="Red Hat Mono, monospace" font-size="13" font-weight="700">Hip 108°</text>
+            </svg>
+
+            <!-- Top Overlay Badges -->
+            <div class="absolute top-md left-md right-md flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <!-- COMPONENT: badge-numeric -->
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-md py-xs rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm tabular-nums">
+                  <span data-design-text-token="label-sm">Rep 7 / 10</span>
+                </span>
+                <span class="px-md py-xs rounded-full bg-navy-brand/90 text-light-on-primary border border-dark-outline-variant font-mono text-mono-sm tabular-nums">Set 2 of 4</span>
+              </div>
+
+              <!-- Live Form Status Badge -->
+              <span id="live-form-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning text-on-warning font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+                <span id="live-form-badge-text" data-design-text-token="label-sm">Correction Needed: Torso Lean</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom Telemetry Bar -->
+          <div class="p-lg bg-navy-brand border-t border-dark-outline-variant grid grid-cols-2 sm:grid-cols-4 gap-md items-center">
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Knee Angle</span>
+              <span id="tel-knee" class="font-mono text-title-lg text-lime-brand tabular-nums">92°</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Torso Lean</span>
+              <span id="tel-torso" class="font-mono text-title-lg text-light-on-primary tabular-nums">42° (Target 55°)</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Tempo</span>
+              <span class="font-mono text-title-lg text-light-on-primary tabular-nums">2-1-1 s</span>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="toggleAudio(this)" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-dark-surface-container text-light-on-primary border border-dark-outline-variant font-label text-label-sm hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-body-lg text-lime-brand" aria-hidden="true">volume_up</span>
+                <span>Voice Coach: On</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form Guidance & Correction Panel -->
+        <aside class="lg:col-span-4 flex flex-col gap-lg">
+
+          <!-- Active Coaching Card -->
+          <article id="coaching-card" class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md flex-1">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">AI Form Analysis</span>
+                <h2 id="coach-title" class="font-headline text-headline-md text-light-on-surface mt-xs" data-design-text-token="headline-md">Fix Forward Lean</h2>
+              </div>
+              <span id="coach-score-badge" class="px-sm py-xs rounded-full bg-warning text-on-warning font-mono text-mono-sm tabular-nums">74% Form</span>
+            </header>
+
+            <div id="coach-issue-box" class="p-md rounded-md bg-light-error-container text-light-on-error-container flex items-start gap-sm">
+              <span class="material-symbols-outlined shrink-0" aria-hidden="true">error</span>
+              <p id="coach-issue-text" class="font-body text-body-md" data-design-text-token="body-md">
+                Your torso is pitching forward past 45°, shifting load onto your lower back instead of your quads.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">How to correct it now:</span>
+              <ol id="coach-steps" class="flex flex-col gap-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-sm">
+                  <span class="w-6 h-6 rounded-full bg-navy-brand text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0">1</span>
+                  <span>Lift your chest and brace your core before descending.</span>
+                </li>
+                <li class="flex items-start gap-sm">
+                  <span class="w-6 h-6 rounded-full bg-navy-brand text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0">2</span>
+                  <span>Keep weight centered over mid-foot and heels.</span>
+                </li>
+                <li class="flex items-start gap-sm">
+                  <span class="w-6 h-6 rounded-full bg-navy-brand text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0">3</span>
+                  <span>Drop hips 2 inches deeper until thighs are parallel.</span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Interactive State Toggle for Demo -->
+            <div class="mt-auto pt-md border-t border-light-outline-variant flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Preview AI detection state:</span>
+              <div class="grid grid-cols-2 gap-sm">
+                <button type="button" onclick="setFormState(&#39;error&#39;)" class="py-xs px-sm rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-sm border border-light-outline-variant">Form Warning</button>
+                <button type="button" onclick="setFormState(&#39;good&#39;)" class="py-xs px-sm rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm hover:opacity-90">Form Corrected</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Set Summary Card -->
+          <article class="bg-light-surface-container-lowest rounded-lg p-lg border border-light-outline-variant flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface">Session Rep Quality</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">6 / 7 clean reps</span>
+            </div>
+            <div class="flex flex-wrap gap-xs">
+              <span class="px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm">R1 ✓</span>
+              <span class="px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm">R2 ✓</span>
+              <span class="px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm">R3 ✓</span>
+              <span class="px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm">R4 ✓</span>
+              <span class="px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm">R5 ✓</span>
+              <span class="px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm">R6 ✓</span>
+              <span id="rep7-pill" class="px-sm py-xs rounded-full bg-warning text-on-warning font-mono text-mono-sm">R7 ⚠</span>
+            </div>
+          </article>
+
+        </aside>
+
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-navy-brand text-light-on-primary-container border-t border-dark-outline-variant mt-xl">
+      <div class="max-w-7xl mx-auto px-lg py-lg flex flex-wrap items-center justify-between gap-md">
+        <span class="font-body text-body-md" data-design-text-token="body-md">HARRYFIT AI · Your Personal AI Fitness Coach</span>
+        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Secured by Razorpay UPI · Cards · Net Banking</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let streamRef = null;
+
+    async function toggleCamera() {
+      const video = document.getElementById('trainer-video');
+      const img = document.getElementById('trainer-preview-img');
+      const label = document.getElementById('btn-camera-label');
+      const status = document.getElementById('cam-status-text');
+
+      if (streamRef) {
+        streamRef.getTracks().forEach(t => t.stop());
+        streamRef = null;
+        video.classList.add('hidden');
+        img.classList.remove('hidden');
+        label.textContent = 'Start Live Camera';
+        status.textContent = 'Camera AI Ready';
+        return;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          streamRef = await navigator.mediaDevices.getUserMedia({ video: true });
+          video.srcObject = streamRef;
+          video.classList.remove('hidden');
+          img.classList.add('hidden');
+          label.textContent = 'Stop Camera';
+          status.textContent = 'Live Pose Tracking';
+        } catch (err) {
+          status.textContent = 'Demo Mode Active';
+        }
+      }
+    }
+
+    function setFormState(state) {
+      const badge = document.getElementById('live-form-badge');
+      const badgeText = document.getElementById('live-form-badge-text');
+      const torsoLine = document.getElementById('skel-torso');
+      const hipJoint = document.getElementById('joint-hip');
+      const angleBox = document.getElementById('angle-box');
+      const angleText = document.getElementById('angle-text');
+      const coachTitle = document.getElementById('coach-title');
+      const scoreBadge = document.getElementById('coach-score-badge');
+      const issueBox = document.getElementById('coach-issue-box');
+      const issueText = document.getElementById('coach-issue-text');
+      const telTorso = document.getElementById('tel-torso');
+      const rep7 = document.getElementById('rep7-pill');
+
+      if (state === 'good') {
+        badge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-success text-on-success font-label text-label-sm';
+        badgeText.textContent = 'Form Optimal: Aligned';
+        torsoLine.setAttribute('stroke', '#B9F36A');
+        hipJoint.setAttribute('fill', '#B9F36A');
+        angleBox.setAttribute('stroke', '#B9F36A');
+        angleText.textContent = 'Hip 90°';
+        coachTitle.textContent = 'Form Locked In';
+        scoreBadge.className = 'px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm tabular-nums';
+        scoreBadge.textContent = '96% Form';
+        issueBox.className = 'p-md rounded-md bg-lime-brand text-on-lime-brand flex items-start gap-sm';
+        issueText.textContent = 'Spine neutral, knees tracking over toes, and full parallel hip depth achieved.';
+        telTorso.textContent = '56° (Optimal)';
+        rep7.className = 'px-sm py-xs rounded-full bg-success text-on-success font-mono text-mono-sm';
+        rep7.textContent = 'R7 ✓';
+      } else {
+        badge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning text-on-warning font-label text-label-sm';
+        badgeText.textContent = 'Correction Needed: Torso Lean';
+        torsoLine.setAttribute('stroke', '#B26A00');
+        hipJoint.setAttribute('fill', '#B26A00');
+        angleBox.setAttribute('stroke', '#B26A00');
+        angleText.textContent = 'Hip 108°';
+        coachTitle.textContent = 'Fix Forward Lean';
+        scoreBadge.className = 'px-sm py-xs rounded-full bg-warning text-on-warning font-mono text-mono-sm tabular-nums';
+        scoreBadge.textContent = '74% Form';
+        issueBox.className = 'p-md rounded-md bg-light-error-container text-light-on-error-container flex items-start gap-sm';
+        issueText.textContent = 'Your torso is pitching forward past 45°, shifting load onto your lower back instead of your quads.';
+        telTorso.textContent = '42° (Target 55°)';
+        rep7.className = 'px-sm py-xs rounded-full bg-warning text-on-warning font-mono text-mono-sm';
+        rep7.textContent = 'R7 ⚠';
+      }
+    }
+
+    function selectExercise(ex) {
+      ['squat', 'pushup', 'deadlift'].forEach(id => {
+        const el = document.getElementById('ex-' + id);
+        if (id === ex) {
+          el.className = 'px-md py-sm rounded-full bg-navy-brand text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        } else {
+          el.className = 'px-md py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function toggleAudio(btn) {
+      const span = btn.querySelector('span:last-child');
+      span.textContent = span.textContent.includes('On') ? 'Voice Coach: Muted' : 'Voice Coach: On';
+    }
+  </script>
+
+  <!-- Floating Ask Harry AI Coach Chatbot -->
+  <button type="button" id="harry-fab" onclick="toggleHarryChat()" aria-label="Open Harry AI Fitness Coach chat" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-sm px-lg py-md rounded-full bg-navy-brand text-light-on-primary border border-dark-outline-variant shadow-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-brand">
+    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-lime-brand text-on-lime-brand">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">smart_toy</span>
+    </span>
+    <span class="font-label text-label-lg" data-design-text-token="label-lg">Ask Harry</span>
+  </button>
+
+  <aside id="harry-chatbot" aria-label="HARRYFIT AI Coach Chat" class="hidden fixed bottom-24 right-6 z-50 w-96 max-w-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-xl flex flex-col overflow-hidden">
+    <header class="bg-navy-brand text-light-on-primary px-lg py-md flex items-center justify-between border-b border-dark-outline-variant">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-lime-brand text-on-lime-brand">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-label-lg text-light-on-primary">Harry · AI Fitness Coach</h2>
+          <span class="font-label text-label-sm text-lime-brand flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-lime-brand inline-block" aria-hidden="true"></span>
+            Online · Adaptive Workouts
+          </span>
+        </div>
+      </div>
+      <button type="button" onclick="toggleHarryChat()" aria-label="Close chat" class="w-8 h-8 rounded-full hover:bg-dark-surface-container flex items-center justify-center text-light-on-primary">
+        <span class="material-symbols-outlined text-title-lg">close</span>
+      </button>
+    </header>
+
+    <div id="harry-messages" class="p-md flex flex-col gap-md bg-light-surface">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md font-body text-body-md text-light-on-surface">
+        Hey! I&#39;m Harry, your personal AI Fitness Coach. Not feeling 100% today or short on time? Tap a prompt below or ask me for a custom workout.
+      </div>
+      <div class="flex flex-wrap gap-xs">
+        <button type="button" onclick="sendPreset(&#39;unwell-biceps&#39;)" class="text-left px-md py-xs rounded-full bg-lime-brand text-on-lime-brand font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+          Feeling unwell · 30-min Bicep/Arm workout
+        </button>
+        <button type="button" onclick="sendPreset(&#39;mobility&#39;)" class="text-left px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+          Low-energy 20-min recovery
+        </button>
+      </div>
+    </div>
+
+    <form onsubmit="handleHarrySubmit(event)" class="p-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center gap-sm">
+      <input id="harry-input" type="text" placeholder="Ask Harry for a 30-min workout..." class="flex-1 px-md py-sm rounded-full bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-lime-brand focus:outline-none">
+      <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy-brand text-lime-brand hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-lg">send</span>
+      </button>
+    </form>
+  </aside>
+
+  <script>
+    function toggleHarryChat() {
+      document.getElementById('harry-chatbot').classList.toggle('hidden');
+    }
+
+    function appendHarryBubble(text, isUser) {
+      const box = document.getElementById('harry-messages');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'self-end max-w-[85%] bg-navy-brand text-light-on-primary rounded-md p-md font-body text-body-md'
+        : 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md font-body text-body-md text-light-on-surface whitespace-pre-line';
+      div.textContent = text;
+      box.appendChild(div);
+    }
+
+    function sendPreset(type) {
+      if (type === 'unwell-biceps') {
+        appendHarryBubble("Hey Harry, today I am feeling not well but I just don't want to skip my workout. Could you suggest a shorter 30-minute bicep & arm workout?", true);
+        appendHarryBubble(
+          "Got you — let's keep intensity moderate (RPE 6/10) so you stay active without draining recovery:\n\n" +
+          "• 0–5 min: Light band curls + wrist/elbow warm-up\n" +
+          "• 5–14 min: Seated Dumbbell Curls (3 × 10–12, 60s rest)\n" +
+          "• 14–22 min: Hammer Curls (3 × 12, slow 2-sec lower)\n" +
+          "• 22–30 min: Overhead Tricep Ext. (2 × 12) + stretch\n\n" +
+          "Sip water between sets and stop if you feel dizzy."
+        , false);
+      } else {
+        appendHarryBubble("Can you suggest a low-energy 20-minute recovery session?", true);
+        appendHarryBubble(
+          "Here is a 20-min active recovery flow:\n\n" +
+          "• 0–5 min: Cat-cow & thoracic rotations\n" +
+          "• 5–12 min: Band pull-aparts + bodyweight squats (2 × 10)\n" +
+          "• 12–20 min: Deep hip flexor & hamstring stretch"
+        , false);
+      }
+    }
+
+    function handleHarrySubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('harry-input');
+      const val = input.value.trim();
+      if (!val) return;
+      appendHarryBubble(val, true);
+      input.value = '';
+      const lower = val.toLowerCase();
+      if (lower.includes('bicep') || lower.includes('arm') || lower.includes('not well') || lower.includes('unwell') || lower.includes('30')) {
+        appendHarryBubble(
+          "30-Min Low-Fatigue Bicep & Arm Plan:\n" +
+          "1. Band Warm-Up (5 min)\n" +
+          "2. Seated Dumbbell Curls: 3 × 10–12\n" +
+          "3. Hammer Curls: 3 × 12\n" +
+          "4. Rope / Overhead Tricep Ext.: 2 × 12\n" +
+          "Keep RPE around 6/10 and hydrate well!"
+        , false);
+      } else {
+        appendHarryBubble("I can tailor a 20–30 min workout or adjust your daily protein target. Try asking for a 30-min bicep workout or recovery flow!", false);
+      }
+    }
+  </script>
+
+
+</body></html>

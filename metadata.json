@@ -1,0 +1,6 @@
+{
+  "name": "HARRYFIT AI",
+  "description": "Your personal AI fitness coach for daily protein tracking, adaptive workouts, camera form coaching, and lab-verified supplements.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
