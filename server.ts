@@ -172,7 +172,12 @@ app.post('/api/harry/chat', async (req, res) => {
 // 2. Structured Weekly Workout Plan Generator
 app.post('/api/harry/workout-plan', async (req, res) => {
   try {
-    const { context } = req.body as { context?: UserFitnessContext };
+    const { context, daysPerWeek, sessionDurationMin, focusNotes } = req.body as {
+      context?: UserFitnessContext;
+      daysPerWeek?: number;
+      sessionDurationMin?: number;
+      focusNotes?: string;
+    };
     const ai = createGeminiClient();
     if (!ai) {
       res.status(503).json({
@@ -181,11 +186,38 @@ app.post('/api/harry/workout-plan', async (req, res) => {
       return;
     }
 
+    const safeDays = Math.max(3, Math.min(6, Math.round(Number(daysPerWeek) || 4)));
+    const safeMinutes = Math.max(20, Math.min(90, Math.round(Number(sessionDurationMin) || 45)));
+    const safeFocus =
+      typeof focusNotes === 'string' && focusNotes.trim()
+        ? focusNotes.trim().slice(0, 300)
+        : 'None specified';
+
+    const prompt = [
+      'Generate a safe, balanced, personalized 7-day weekly workout plan (Monday through Sunday).',
+      `Training days per week: ${safeDays} active training days and ${7 - safeDays} recovery/rest days.`,
+      `Target workout session duration: ~${safeMinutes} minutes per training day.`,
+      `Additional focus/preferences from user: ${safeFocus}`,
+      '',
+      'USER FITNESS PROFILE:',
+      formatProfileContext(context),
+    ].join('\n');
+
+    const systemInstruction = [
+      'You are Harry, an expert certified fitness coach designing structured weekly training splits.',
+      'Return ALL 7 days ordered Monday through Sunday.',
+      'Strictly match the user’s goal, experience level, workout preference (Home/Gym/Both), and available equipment.',
+      'On training days include 4–6 effective exercises with realistic sets, reps, restSec, and a short practical form tip.',
+      'On rest days set isRestDay: true, durationMin: 15–25 (or 0), and include 1–2 optional light mobility/walk activities in exercises (e.g., 20-min walk, gentle stretching).',
+      'Include brief warmup and cooldown guidance for every day.',
+      'SAFETY: General fitness guidance only. Never provide medical diagnosis, prescribe supplements, or recommend unsafe loads.',
+    ].join('\n');
+
     const interaction = await ai.interactions.create({
       model: 'gemini-helium',
-      input: `Generate a safe, balanced 7-day weekly workout plan personalized to this profile:\n${formatProfileContext(context)}`,
-      system_instruction:
-        'Return a realistic weekly workout plan respecting experience, home/gym preference, and equipment. Include at least 1–2 recovery/rest days. Never provide medical advice.',
+      input: prompt,
+      system_instruction: systemInstruction,
+      generation_config: { thinking_level: 'low' },
       store: false,
       response_format: {
         type: 'text',
@@ -195,6 +227,8 @@ app.post('/api/harry/workout-plan', async (req, res) => {
           properties: {
             planName: { type: 'string' },
             summary: { type: 'string' },
+            weeklySplitType: { type: 'string' },
+            coachNote: { type: 'string' },
             days: {
               type: 'array',
               items: {
@@ -202,20 +236,65 @@ app.post('/api/harry/workout-plan', async (req, res) => {
                 properties: {
                   day: { type: 'string' },
                   focus: { type: 'string' },
+                  isRestDay: { type: 'boolean' },
                   durationMin: { type: 'number' },
-                  exercises: { type: 'array', items: { type: 'string' } },
+                  warmup: { type: 'string' },
+                  exercises: {
+                    type: 'array',
+                    items: {
+                      type: 'object',
+                      properties: {
+                        name: { type: 'string' },
+                        sets: { type: 'string' },
+                        reps: { type: 'string' },
+                        restSec: { type: 'number' },
+                        tip: { type: 'string' },
+                      },
+                      required: ['name', 'sets', 'reps', 'restSec'],
+                    },
+                  },
+                  cooldown: { type: 'string' },
                 },
-                required: ['day', 'focus', 'durationMin', 'exercises'],
+                required: ['day', 'focus', 'isRestDay', 'durationMin', 'exercises'],
               },
             },
           },
-          required: ['planName', 'summary', 'days'],
+          required: ['planName', 'summary', 'weeklySplitType', 'coachNote', 'days'],
         },
       },
     });
 
-    const jsonStr = interaction.output_text?.trim() || '{}';
-    res.json(JSON.parse(jsonStr));
+    const rawText = (interaction.output_text || '').trim();
+    const cleaned = rawText
+      .replace(/^```json\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+    const parsed = JSON.parse(cleaned) as {
+      planName?: string;
+      summary?: string;
+      weeklySplitType?: string;
+      coachNote?: string;
+      days?: unknown[];
+    };
+
+    if (!Array.isArray(parsed.days) || parsed.days.length === 0) {
+      res.status(502).json({ error: 'Gemini returned an incomplete workout plan. Please try again.' });
+      return;
+    }
+
+    res.json({
+      planName: parsed.planName || 'Personalized Weekly Plan',
+      summary: parsed.summary || 'Tailored 7-day plan based on your fitness profile and goals.',
+      weeklySplitType: parsed.weeklySplitType || 'Balanced Split',
+      coachNote:
+        parsed.coachNote ||
+        'Focus on controlled form and gradual progression. Stop if you feel sharp pain or dizziness.',
+      daysPerWeek: safeDays,
+      sessionDurationMin: safeMinutes,
+      days: parsed.days,
+      generatedAt: new Date().toISOString(),
+    });
   } catch (err) {
     handleGeminiError(res, err);
   }

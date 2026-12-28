@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Calendar,
+  Camera,
   CheckCircle2,
-  Clock,
   Dumbbell,
   History,
   Loader2,
@@ -15,7 +15,6 @@ import {
 import { useAuth } from '../context/AuthContext';
 import {
   todayDateKey,
-  WEEKLY_SCHEDULE_TEMPLATE,
   WORKOUT_LIBRARY,
 } from '../data/catalog';
 import {
@@ -26,9 +25,11 @@ import {
 import {
   ExperienceLevel,
   MuscleCategory,
+  WorkoutPlanDay,
   WorkoutSessionRecord,
 } from '../types';
 import { AITrainerPage } from './AITrainerPage';
+import { WeeklyPlanPanel } from '../components/WeeklyPlanPanel';
 
 type Tab = 'library' | 'schedule' | 'history' | 'form';
 const LEVELS: ('all' | ExperienceLevel)[] = ['all', 'beginner', 'intermediate', 'advanced'];
@@ -113,6 +114,14 @@ export function WorkoutsPage() {
         : `${category} Focus`
     );
     setNotice(null);
+  };
+
+  const handleStartPlanDay = (day: WorkoutPlanDay) => {
+    setSessionActive(true);
+    setSecondsElapsed(0);
+    setSessionTitle(`${day.day}: ${day.focus}`);
+    setSessionNotes(day.exercises.map((e) => `${e.name} (${e.sets}×${e.reps})`).join(', ').slice(0, 480));
+    setNotice(`Started "${day.focus}" from your AI weekly plan! Track time above and save when finished.`);
   };
 
   const completeAndSaveSession = async () => {
@@ -329,18 +338,28 @@ export function WorkoutsPage() {
                       {ex.description}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleExerciseDone(ex.id)}
-                    className={`w-full py-2 rounded-lg font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
-                      done
-                        ? 'bg-success text-white'
-                        : 'bg-navy-brand text-white hover:bg-dark-surface-container'
-                    }`}
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    {done ? 'Completed' : 'Mark Completed'}
-                  </button>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleExerciseDone(ex.id)}
+                      className={`flex-1 py-2 rounded-lg font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
+                        done
+                          ? 'bg-success text-white'
+                          : 'bg-navy-brand text-white hover:bg-dark-surface-container'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {done ? 'Completed' : 'Mark Done'}
+                    </button>
+                    <Link
+                      to={`/form-coach?exercise=${encodeURIComponent(ex.name)}`}
+                      className="px-3 py-2 rounded-lg border border-light-outline-variant bg-white hover:bg-lime-brand hover:text-on-lime-brand hover:border-lime-brand text-navy-brand font-label text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors"
+                      title={`Open AI Form Coach for ${ex.name}`}
+                    >
+                      <Camera className="w-3.5 h-3.5" />
+                      Coach Form
+                    </Link>
+                  </div>
                 </div>
               );
             })}
@@ -348,25 +367,7 @@ export function WorkoutsPage() {
         </div>
       )}
 
-      {tab === 'schedule' && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {WEEKLY_SCHEDULE_TEMPLATE.map((item) => (
-            <div
-              key={item.day}
-              className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-5 flex flex-col gap-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-headline font-bold text-base text-navy-brand">{item.day}</span>
-                <span className="inline-flex items-center gap-1 text-xs font-mono text-light-secondary font-semibold">
-                  <Clock className="w-3.5 h-3.5" />
-                  {item.duration}
-                </span>
-              </div>
-              <p className="text-sm text-light-on-surface-variant">{item.focus}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      {tab === 'schedule' && <WeeklyPlanPanel onStartDay={handleStartPlanDay} />}
 
       {tab === 'history' && (
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden">

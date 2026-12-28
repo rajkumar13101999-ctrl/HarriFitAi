@@ -67,6 +67,9 @@ export function HomePage() {
             <a href="#store" className="hover:text-white whitespace-nowrap transition-colors">
               Supplements
             </a>
+            <Link to="/form-coach" className="hover:text-white whitespace-nowrap transition-colors">
+              Form Coach
+            </Link>
             <Link to="/calculator" className="hover:text-white whitespace-nowrap transition-colors">
               Calculator
             </Link>
@@ -306,10 +309,10 @@ export function HomePage() {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
-                to={user ? '/workouts?tab=form' : '/auth?mode=register'}
+                to="/form-coach"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-lime-brand text-on-lime-brand font-label font-bold text-sm hover:opacity-90"
               >
-                Try Form Coach
+                Launch Camera Form Coach
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

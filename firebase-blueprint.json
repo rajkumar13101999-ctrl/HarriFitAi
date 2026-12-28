@@ -183,6 +183,25 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["ownerId", "plan", "status", "priceInr", "createdAt", "updatedAt"]
+    },
+    "WeeklyWorkoutPlan": {
+      "title": "WeeklyWorkoutPlan",
+      "description": "Personalized 7-day Gemini-generated workout plan persisted for the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "weeklySplitType": { "type": "string", "maxLength": 80 },
+        "coachNote": { "type": "string", "maxLength": 600 },
+        "daysPerWeek": { "type": "number" },
+        "sessionDurationMin": { "type": "number" },
+        "daysJson": { "type": "string", "minLength": 2, "maxLength": 25000 },
+        "generatedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "planName", "summary", "weeklySplitType", "coachNote", "daysPerWeek", "sessionDurationMin", "daysJson", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -229,6 +248,10 @@
     "/users/{userId}/subscriptions/{subId}": {
       "schema": { "$ref": "#/entities/Subscription" },
       "description": "User's subscription tier records."
+    },
+    "/users/{userId}/workoutPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WeeklyWorkoutPlan" },
+      "description": "User's saved active personalized weekly workout plan."
     }
   }
 }

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   Calculator,
+  Camera,
   Dumbbell,
   LayoutDashboard,
   LogOut,
@@ -29,6 +30,7 @@ interface NavItem {
 const SIDEBAR_ITEMS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/coach', label: 'AI Coach', icon: Sparkles },
+  { to: '/form-coach', label: 'AI Form Coach', icon: Camera },
   { to: '/workouts', label: 'Workouts', icon: Dumbbell },
   { to: '/nutrition', label: 'Nutrition', icon: Utensils },
   { to: '/calculator', label: 'Protein Calculator', icon: Calculator },

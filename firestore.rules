@@ -199,6 +199,21 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidWeeklyWorkoutPlan(data, userId) {
+      return data.ownerId == userId
+        && isValidId(data.ownerId)
+        && isValidString(data.planName, 1, 120)
+        && isValidString(data.summary, 0, 600)
+        && isValidString(data.weeklySplitType, 0, 80)
+        && isValidString(data.coachNote, 0, 600)
+        && data.daysPerWeek is number && data.daysPerWeek >= 3 && data.daysPerWeek <= 6
+        && data.sessionDurationMin is number && data.sessionDurationMin >= 20 && data.sessionDurationMin <= 90
+        && isValidString(data.daysJson, 2, 25000)
+        && isValidOptionalString(data, 'generatedAt', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // ---- Trusted Admins (Read/Write locked from clients) ----
     match /admins/{uid} {
       allow get: if isValidId(uid) && isSignedIn() && request.auth.uid == uid;
@@ -432,6 +447,27 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'status', 'priceInr', 'updatedAt']);
         allow delete: if false;
+      }
+
+      // Personalized AI Weekly Workout Plan
+      match /workoutPlans/{planId} {
+        allow get: if isValidId(userId) && isValidId(planId) && (isOwner(userId) || isAdmin());
+        allow list: if isVerified() && (isAdmin() || (request.auth.uid == userId && resource.data.ownerId == request.auth.uid));
+        allow create: if isValidId(userId) && planId == 'current'
+          && isOwner(userId)
+          && isValidWeeklyWorkoutPlan(incoming(), userId)
+          && incoming().keys().hasAll(['ownerId', 'planName', 'summary', 'weeklySplitType', 'coachNote', 'daysPerWeek', 'sessionDurationMin', 'daysJson', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'planName', 'summary', 'weeklySplitType', 'coachNote', 'daysPerWeek', 'sessionDurationMin', 'daysJson', 'generatedAt', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && planId == 'current'
+          && isValidWeeklyWorkoutPlan(incoming(), userId)
+          && isOwner(userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['planName', 'summary', 'weeklySplitType', 'coachNote', 'daysPerWeek', 'sessionDurationMin', 'daysJson', 'generatedAt', 'updatedAt']);
+        allow delete: if isValidId(userId) && planId == 'current' && isOwner(userId);
       }
     }
   }

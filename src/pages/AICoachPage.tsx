@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { computeProfileContext, todayDateKey } from '../data/catalog';
+import { Link } from 'react-router-dom';
 import {
   addConversationMessage,
   addNutritionEntry,
@@ -21,8 +22,14 @@ import {
   fetchMessages,
   fetchNutritionDay,
   fetchWorkouts,
+  saveWeeklyWorkoutPlan,
 } from '../lib/firestoreService';
-import { ConversationMessage, ConversationThread, MealType } from '../types';
+import {
+  ConversationMessage,
+  ConversationThread,
+  MealType,
+  WeeklyWorkoutPlan,
+} from '../types';
 
 const SUGGESTED_PROMPTS = [
   'Create my weekly workout plan.',
@@ -31,13 +38,6 @@ const SUGGESTED_PROMPTS = [
   'Help me lose weight safely.',
   'What should I eat after a workout?',
 ];
-
-interface WorkoutPlanDay {
-  day: string;
-  focus: string;
-  durationMin: number;
-  exercises: { name: string; sets: string; reps: string; restSec: number }[];
-}
 
 interface MealPlanItem {
   mealType: MealType;
@@ -57,7 +57,8 @@ export function AICoachPage() {
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [generating, setGenerating] = useState<'workout' | 'meal' | null>(null);
-  const [workoutPlan, setWorkoutPlan] = useState<WorkoutPlanDay[] | null>(null);
+  const [workoutPlan, setWorkoutPlan] = useState<WeeklyWorkoutPlan | null>(null);
+  const [planSaved, setPlanSaved] = useState(false);
   const [mealPlan, setMealPlan] = useState<MealPlanItem[] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [stats, setStats] = useState({
@@ -201,20 +202,38 @@ export function AICoachPage() {
     setGenerating('workout');
     setNotice(null);
     setMealPlan(null);
+    setPlanSaved(false);
     try {
       const ctx = computeProfileContext(profile, stats);
       const res = await fetch('/api/harry/workout-plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ context: ctx }),
+        body: JSON.stringify({ context: ctx, daysPerWeek: 4, sessionDurationMin: 45 }),
       });
-      const data = (await res.json()) as { plan?: WorkoutPlanDay[]; error?: string };
+      const data = (await res.json()) as WeeklyWorkoutPlan & { error?: string };
       if (!res.ok) throw new Error(data.error || 'Could not generate workout plan.');
-      setWorkoutPlan(data.plan || []);
+      if (!Array.isArray(data.days) || data.days.length === 0) {
+        throw new Error('Incomplete plan returned. Please try again.');
+      }
+      setWorkoutPlan(data);
     } catch (err) {
       setNotice(err instanceof Error ? err.message : 'Failed generating workout plan.');
     } finally {
       setGenerating(null);
+    }
+  };
+
+  const handleSaveActivePlan = async () => {
+    if (!user || !isEmailVerified || !workoutPlan) {
+      setNotice('Please verify your email to save this plan to your Weekly Schedule.');
+      return;
+    }
+    try {
+      await saveWeeklyWorkoutPlan(user.uid, workoutPlan);
+      setPlanSaved(true);
+      setNotice('Saved as your active weekly plan! View it anytime in Workouts → Weekly Schedule.');
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Could not save workout plan.');
     }
   };
 
@@ -391,30 +410,58 @@ export function AICoachPage() {
         )}
 
         {/* Structured Generated Cards */}
-        {workoutPlan && workoutPlan.length > 0 && (
-          <div className="m-5 mb-0 p-4 rounded-xl bg-navy-brand text-white border border-dark-outline-variant max-h-64 overflow-y-auto">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-headline font-bold text-sm text-lime-brand">
-                Personalized 7-Day Workout Plan
-              </h3>
-              <button
-                type="button"
-                onClick={() => setWorkoutPlan(null)}
-                className="text-xs text-dark-primary hover:text-white cursor-pointer"
-              >
-                Close
-              </button>
+        {workoutPlan && workoutPlan.days.length > 0 && (
+          <div className="m-5 mb-0 p-4 rounded-xl bg-navy-brand text-white border border-dark-outline-variant max-h-72 overflow-y-auto space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-headline font-bold text-sm text-lime-brand">
+                  {workoutPlan.planName}
+                </h3>
+                <p className="text-[11px] text-dark-primary">{workoutPlan.weeklySplitType}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                {planSaved ? (
+                  <Link
+                    to="/workouts?tab=schedule"
+                    className="px-3 py-1.5 rounded-lg bg-lime-brand text-on-lime-brand text-[11px] font-label font-bold hover:opacity-90"
+                  >
+                    Open Schedule &rarr;
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void handleSaveActivePlan()}
+                    className="px-3 py-1.5 rounded-lg bg-lime-brand text-on-lime-brand text-[11px] font-label font-bold hover:opacity-90 cursor-pointer"
+                  >
+                    Save as Active Plan
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setWorkoutPlan(null)}
+                  className="text-xs text-dark-primary hover:text-white cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
             </div>
             <div className="grid sm:grid-cols-2 gap-3 text-xs">
-              {workoutPlan.map((d) => (
-                <div key={d.day} className="p-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+              {workoutPlan.days.map((d) => (
+                <div
+                  key={d.day}
+                  className="p-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant"
+                >
                   <p className="font-bold text-white">
-                    {d.day}: {d.focus} ({d.durationMin}m)
+                    {d.day}: {d.focus}{' '}
+                    <span className="text-lime-brand font-mono">
+                      ({d.durationMin > 0 ? `${d.durationMin}m` : 'Rest'})
+                    </span>
                   </p>
                   <ul className="mt-1.5 space-y-1 text-dark-primary">
                     {d.exercises.map((ex, i) => (
                       <li key={i}>
-                        &bull; {ex.name} &mdash; {ex.sets}&times;{ex.reps} (rest {ex.restSec}s)
+                        &bull; {ex.name} &mdash; {ex.sets}&times;{ex.reps}
+                        {ex.restSec > 0 ? ` (rest ${ex.restSec}s)` : ''}
                       </li>
                     ))}
                   </ul>

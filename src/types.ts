@@ -136,6 +136,35 @@ export interface WorkoutExerciseTemplate {
   description: string;
 }
 
+export interface PlanExercise {
+  name: string;
+  sets: string;
+  reps: string;
+  restSec: number;
+  tip?: string;
+}
+
+export interface WorkoutPlanDay {
+  day: string;
+  focus: string;
+  isRestDay: boolean;
+  durationMin: number;
+  warmup?: string;
+  exercises: PlanExercise[];
+  cooldown?: string;
+}
+
+export interface WeeklyWorkoutPlan {
+  planName: string;
+  summary: string;
+  weeklySplitType: string;
+  coachNote: string;
+  daysPerWeek: number;
+  sessionDurationMin: number;
+  days: WorkoutPlanDay[];
+  generatedAt?: string;
+}
+
 export interface FoodCatalogItem {
   id: string;
   name: string;

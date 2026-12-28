@@ -24,6 +24,8 @@ import {
   ProgressRecord,
   SubscriptionRecord,
   UserProfile,
+  WeeklyWorkoutPlan,
+  WorkoutPlanDay,
   WorkoutSessionRecord,
 } from '../types';
 
@@ -596,6 +598,88 @@ export async function saveSubscription(
       subscriptionTier: plan,
       updatedAt: serverTimestamp(),
     });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+// ---- Active AI Weekly Workout Plan ----
+export async function fetchWeeklyWorkoutPlan(uid: string): Promise<WeeklyWorkoutPlan | null> {
+  const path = `users/${uid}/workoutPlans/current`;
+  try {
+    const snap = await getDoc(doc(db, 'users', uid, 'workoutPlans', 'current'));
+    if (!snap.exists()) return null;
+    const raw = snap.data() as {
+      planName: string;
+      summary: string;
+      weeklySplitType: string;
+      coachNote: string;
+      daysPerWeek: number;
+      sessionDurationMin: number;
+      daysJson: string;
+      generatedAt?: string;
+    };
+    const days = JSON.parse(raw.daysJson || '[]') as WorkoutPlanDay[];
+    if (!Array.isArray(days)) return null;
+    return {
+      planName: raw.planName,
+      summary: raw.summary,
+      weeklySplitType: raw.weeklySplitType,
+      coachNote: raw.coachNote,
+      daysPerWeek: raw.daysPerWeek,
+      sessionDurationMin: raw.sessionDurationMin,
+      days,
+      generatedAt: raw.generatedAt,
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, path);
+  }
+}
+
+export async function saveWeeklyWorkoutPlan(uid: string, plan: WeeklyWorkoutPlan): Promise<void> {
+  const path = `users/${uid}/workoutPlans/current`;
+  try {
+    const ref = doc(db, 'users', uid, 'workoutPlans', 'current');
+    const snap = await getDoc(ref);
+    const sanitizedDays: WorkoutPlanDay[] = plan.days.slice(0, 7).map((d) => ({
+      day: String(d.day || '').slice(0, 20),
+      focus: String(d.focus || '').slice(0, 120),
+      isRestDay: Boolean(d.isRestDay),
+      durationMin: Math.max(0, Math.min(180, Math.round(Number(d.durationMin) || 0))),
+      warmup: d.warmup ? String(d.warmup).slice(0, 220) : '',
+      exercises: (Array.isArray(d.exercises) ? d.exercises : []).slice(0, 10).map((ex) => ({
+        name: String(ex.name || '').slice(0, 90),
+        sets: String(ex.sets || '1').slice(0, 20),
+        reps: String(ex.reps || '').slice(0, 30),
+        restSec: Math.max(0, Math.min(300, Math.round(Number(ex.restSec) || 60))),
+        tip: ex.tip ? String(ex.tip).slice(0, 160) : '',
+      })),
+      cooldown: d.cooldown ? String(d.cooldown).slice(0, 220) : '',
+    }));
+    const daysJson = JSON.stringify(sanitizedDays);
+    if (daysJson.length > 25000) {
+      throw new Error('Workout plan exceeded maximum storage size. Please regenerate a shorter plan.');
+    }
+    const payload = {
+      planName: plan.planName.trim().slice(0, 120) || 'Personalized Weekly Plan',
+      summary: (plan.summary || '').trim().slice(0, 600),
+      weeklySplitType: (plan.weeklySplitType || 'Balanced Split').trim().slice(0, 80),
+      coachNote: (plan.coachNote || '').trim().slice(0, 600),
+      daysPerWeek: Math.max(3, Math.min(6, Math.round(plan.daysPerWeek || 4))),
+      sessionDurationMin: Math.max(20, Math.min(90, Math.round(plan.sessionDurationMin || 45))),
+      daysJson,
+      generatedAt: (plan.generatedAt || new Date().toISOString()).slice(0, 40),
+      updatedAt: serverTimestamp(),
+    };
+    if (snap.exists()) {
+      await updateDoc(ref, payload);
+    } else {
+      await setDoc(ref, {
+        ownerId: uid,
+        ...payload,
+        createdAt: serverTimestamp(),
+      });
+    }
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, path);
   }

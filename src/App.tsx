@@ -16,6 +16,7 @@ import { ProgressPage } from './pages/ProgressPage';
 import { StorePage } from './pages/StorePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { AITrainerPage } from './pages/AITrainerPage';
 
 function CalculatorRoute() {
   const { user } = useAuth();
@@ -95,6 +96,45 @@ function StoreRoute() {
   );
 }
 
+function FormCoachRoute() {
+  const { user } = useAuth();
+  if (user) {
+    return (
+      <AppLayout>
+        <AITrainerPage />
+      </AppLayout>
+    );
+  }
+  return (
+    <div className="min-h-screen bg-light-surface">
+      <header className="h-16 bg-navy-brand text-white border-b border-dark-outline-variant px-4 sm:px-8 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap">
+          <div className="w-8 h-8 rounded-lg bg-lime-brand text-on-lime-brand flex items-center justify-center">
+            <Activity className="w-5 h-5" />
+          </div>
+          <span className="font-headline font-bold text-lg">
+            HARRYFIT <span className="text-lime-brand">AI</span>
+          </span>
+        </Link>
+        <div className="flex items-center gap-3">
+          <Link to="/" className="text-xs font-label text-dark-primary hover:text-white">
+            Home
+          </Link>
+          <Link
+            to="/auth"
+            className="px-4 py-2 rounded-lg bg-lime-brand text-on-lime-brand font-label text-xs font-bold hover:opacity-90"
+          >
+            Sign In
+          </Link>
+        </div>
+      </header>
+      <main className="p-4 sm:p-6 max-w-7xl mx-auto">
+        <AITrainerPage />
+      </main>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
@@ -105,6 +145,8 @@ export default function App() {
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/calculator" element={<CalculatorRoute />} />
             <Route path="/store" element={<StoreRoute />} />
+            <Route path="/form-coach" element={<FormCoachRoute />} />
+            <Route path="/ai-trainer" element={<FormCoachRoute />} />
 
             <Route
               path="/onboarding"

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Camera,
   Droplets,
   Dumbbell,
   Flame,
@@ -34,12 +35,14 @@ import {
   fetchNutritionDay,
   fetchProgressRecords,
   fetchRecentNutritionDays,
+  fetchWeeklyWorkoutPlan,
   fetchWorkouts,
   upsertNutritionSummary,
 } from '../lib/firestoreService';
 import {
   NutritionDaySummary,
   ProgressRecord,
+  WeeklyWorkoutPlan,
   WorkoutSessionRecord,
 } from '../types';
 
@@ -61,6 +64,7 @@ export function DashboardPage() {
   const [recentDays, setRecentDays] = useState<NutritionDaySummary[]>([]);
   const [workouts, setWorkouts] = useState<WorkoutSessionRecord[]>([]);
   const [progress, setProgress] = useState<ProgressRecord[]>([]);
+  const [activePlan, setActivePlan] = useState<WeeklyWorkoutPlan | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
@@ -71,16 +75,18 @@ export function DashboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const [todayRes, daysRes, wRes, pRes] = await Promise.all([
+      const [todayRes, daysRes, wRes, pRes, planRes] = await Promise.all([
         fetchNutritionDay(user.uid, dateKey),
         fetchRecentNutritionDays(user.uid),
         fetchWorkouts(user.uid),
         fetchProgressRecords(user.uid),
+        fetchWeeklyWorkoutPlan(user.uid),
       ]);
       setTodaySummary(todayRes.summary);
       setRecentDays(daysRes);
       setWorkouts(wRes);
       setProgress(pRes);
+      setActivePlan(planRes);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load dashboard records.');
     } finally {
@@ -110,8 +116,28 @@ export function DashboardPage() {
   const waterPct = Math.min(100, Math.round((todaySummary.waterLiters / waterTarget) * 100));
 
   const todayWeekday = new Date().toLocaleDateString('en-US', { weekday: 'long' });
-  const plannedWorkout =
+  const savedToday = activePlan?.days.find(
+    (d) => d.day.toLowerCase() === todayWeekday.toLowerCase()
+  );
+  const fallbackWorkout =
     WEEKLY_SCHEDULE_TEMPLATE.find((d) => d.day === todayWeekday) || WEEKLY_SCHEDULE_TEMPLATE[0];
+  const plannedWorkout = savedToday
+    ? {
+        day: savedToday.day,
+        focus: savedToday.focus,
+        duration: savedToday.durationMin > 0 ? `${savedToday.durationMin} min` : 'Rest',
+        isPersonalized: true,
+        exerciseCount: savedToday.exercises.length,
+        isRestDay: savedToday.isRestDay,
+      }
+    : {
+        day: fallbackWorkout.day,
+        focus: fallbackWorkout.focus,
+        duration: fallbackWorkout.duration,
+        isPersonalized: false,
+        exerciseCount: 0,
+        isRestDay: fallbackWorkout.duration === 'Rest',
+      };
 
   const sevenDaysAgo = new Date();
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -196,6 +222,13 @@ export function DashboardPage() {
               Finish Onboarding
             </Link>
           )}
+          <Link
+            to="/form-coach"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lime-brand text-on-lime-brand font-label font-bold text-xs sm:text-sm hover:opacity-90 whitespace-nowrap"
+          >
+            <Camera className="w-4 h-4" />
+            Camera Form Coach
+          </Link>
           <Link
             to="/coach"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-dark-surface-container border border-dark-outline-variant text-white font-label font-semibold text-xs sm:text-sm hover:bg-dark-surface-container-high whitespace-nowrap"
@@ -310,23 +343,28 @@ export function DashboardPage() {
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-4">
           <div>
             <p className="text-xs font-label font-bold uppercase tracking-wider text-light-secondary">
-              Today&apos;s Planned Workout &middot; {plannedWorkout.day}
+              {plannedWorkout.isPersonalized ? 'AI Weekly Plan' : 'Suggested Today'} &middot;{' '}
+              {plannedWorkout.day}
             </p>
             <h3 className="font-headline font-bold text-xl text-navy-brand mt-1">
               {plannedWorkout.focus}
             </h3>
             <p className="text-sm text-light-on-surface-variant mt-1">
-              Target duration: <strong>{plannedWorkout.duration}</strong> &middot; Mode:{' '}
-              <strong className="capitalize">{profile?.workoutPref || 'Gym'}</strong>
+              Target duration: <strong>{plannedWorkout.duration}</strong> &middot;{' '}
+              {plannedWorkout.isPersonalized
+                ? `${plannedWorkout.exerciseCount} planned ${
+                    plannedWorkout.isRestDay ? 'recovery steps' : 'exercises'
+                  }`
+                : `Mode: ${profile?.workoutPref || 'Gym'}`}
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <Link
-              to="/workouts"
+              to="/workouts?tab=schedule"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-brand text-white font-label text-xs font-semibold hover:bg-dark-surface-container"
             >
               <Dumbbell className="w-4 h-4 text-lime-brand" />
-              Open Workouts
+              {plannedWorkout.isPersonalized ? 'View Weekly Plan' : 'Generate AI Plan'}
             </Link>
             <Link
               to="/nutrition"
